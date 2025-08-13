@@ -3,7 +3,27 @@
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
-import { Mail, MapPin, ChevronLeft, ChevronRight, Linkedin, Menu, X, ExternalLink, FileText } from "lucide-react"
+import {
+  Mail,
+  MapPin,
+  ChevronLeft,
+  ChevronRight,
+  Linkedin,
+  Menu,
+  X,
+  ArrowRight,
+  FileText,
+  Settings,
+  Box,
+  Cpu,
+  Calculator,
+  BarChart3,
+  Wrench,
+  Cog,
+  Layers,
+  Ruler,
+  Hammer,
+} from "lucide-react"
 import Image from "next/image"
 import { useState, useEffect } from "react"
 
@@ -11,6 +31,7 @@ export default function Portfolio() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [activeSection, setActiveSection] = useState("hero")
   const [expandedProject, setExpandedProject] = useState<number | null>(null)
+  const [showPhotoModal, setShowPhotoModal] = useState(false)
 
   const projects = [
     {
@@ -18,25 +39,44 @@ export default function Portfolio() {
       title: "ASHWA – AUTONOMOUS AGRICULTURAL ROBOT",
       role: "Mechanical & Mechatronics Lead",
       shortDescription:
-        "Precision pesticide and weed control robot with waterproof IP64/IP68 enclosures and ROS/Gazebo simulation capabilities.",
-      tools: ["SolidWorks", "Fusion 360", "CNC/3D Print", "IP Enclosures", "ROS", "Gazebo", "URDF"],
+        "4-wheel drive agricultural robot with custom chassis design, waterproof IP64/IP68 enclosures, and autonomous navigation capabilities.",
+      tools: [
+        "SolidWorks",
+        "Fusion 360",
+        "Python",
+        "CNC/3D Print",
+        "IP Enclosures",
+        "ROS",
+        "Gazebo",
+        "URDF",
+        "Structural Analysis",
+      ],
       description:
-        "Developed precision pesticide and weed control robot with waterproof enclosures rated IP64/IP68. Created URDF-compatible simulation model for autonomous navigation testing.",
+        "Designed and fabricated complete mechanical system for precision pesticide and weed control robot. Developed custom tubular chassis frame, waterproof enclosures rated IP64/IP68, and integrated mechatronic systems for autonomous field operations.",
       challenges: [
-        "Designing waterproof, dust-proof enclosures for complex electronics",
-        "Ensuring reliable sensor alignment and vibration resistance",
-        "Integrating actuator interfaces and wire routing",
-        "Creating accurate URDF models for ROS/Gazebo simulation",
+        "Designing lightweight yet robust tubular chassis for agricultural terrain",
+        "Creating waterproof, dust-proof enclosures for complex electronics in harsh field conditions",
+        "Ensuring reliable sensor alignment and vibration resistance during operation",
+        "Integrating actuator interfaces, motor mounts, and systematic wire routing",
+        "Developing accurate URDF models for ROS/Gazebo simulation and path planning",
       ],
       impact: [
-        "Reduced prototyping costs by 13.5%",
-        "Improved performance and safety through mechanical-electrical layout optimization",
-        "Developed custom motor housings for field conditions",
-        "Enabled autonomous navigation testing in simulation environment",
+        "Reduced prototyping costs by 13.5% through optimized design iterations",
+        "Achieved IP64/IP68 waterproof rating for reliable field deployment",
+        "Developed modular chassis design enabling rapid component swapping",
+        "Created comprehensive simulation environment for autonomous navigation testing",
+        "Delivered functional prototype meeting all mechanical performance specifications",
       ],
-      image: "/images/ashwa-simulation.png",
-      note: "Simulation model shown - used for autonomous navigation testing in Gazebo/ROS. Production design confidential.",
-      category: "Robotics",
+      image: "/images/ashwa-chassis-cad.png",
+      additionalImages: [
+        "/images/ashwa-initial-concept.png",
+        "/images/ashwa-simulation.png",
+        "/images/ashwa-prototype-testing.jpeg",
+      ],
+      note: "Initial concept design, CAD chassis development, Gazebo simulation model, and physical prototype shown. Full production specifications confidential.",
+      category: "Agricultural Robotics",
+      hasVideo: true,
+      videoPath: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/WhatsApp%20Video%202025-08-13%20at%2014.04.45_9a0a76ea-Q2YQ0QcAshsKcIC7jShPAgwOIwWycp.mp4",
     },
     {
       id: 2,
@@ -44,7 +84,7 @@ export default function Portfolio() {
       role: "Mechanical Designer",
       shortDescription:
         "Rugged enclosures for embedded electronics in real-time cargo tracking with modular PCB integration.",
-      tools: ["Fusion 360", "Additive Manufacturing", "DFM"],
+      tools: ["Fusion 360", "Python", "Additive Manufacturing", "DFM"],
       description:
         "Designed rugged enclosures for embedded electronics in real-time cargo tracking systems. Created both external protective housing and internal mounting structures for reliable PCB integration.",
       challenges: [
@@ -70,7 +110,7 @@ export default function Portfolio() {
       role: "Mechanical Subsystem Designer",
       shortDescription:
         "Mobile delivery robot for gated communities with secure compartment and autonomous parcel drop-off.",
-      tools: ["Fusion 360", "Structural Design", "Mechatronic Layout"],
+      tools: ["Fusion 360", "Python", "Structural Design", "Mechatronic Layout"],
       description:
         "Mobile delivery robot for gated community logistics with autonomous parcel drop-off capabilities. Designed secure compartment with hinged access for package loading and delivery.",
       challenges: [
@@ -182,11 +222,22 @@ export default function Portfolio() {
     },
   ]
 
-  const skills = [
+  // Prioritized skills with logos first, then others
+  const skillsWithLogos = [
     "SolidWorks",
     "Fusion 360",
-    "Creo",
     "AutoCAD",
+    "MATLAB",
+    "ANSYS",
+    "Abaqus",
+    "Python",
+    "ROS/Gazebo",
+    "Creo",
+    "CATIA",
+    "LabVIEW",
+  ]
+
+  const otherSkills = [
     "3D Printing",
     "CNC Machining",
     "DFM/DFA",
@@ -195,10 +246,7 @@ export default function Portfolio() {
     "GD&T",
     "ISO Standards",
     "CMM",
-    "ROS/Gazebo",
     "URDF Modeling",
-    "MATLAB",
-    "ANSYS",
     "Additive Manufacturing",
     "Injection Molding",
     "Material Selection",
@@ -207,10 +255,12 @@ export default function Portfolio() {
     "Waterproof Design",
   ]
 
+  const skills = [...skillsWithLogos, ...otherSkills]
+
   const navigation = [
-    { name: "About", href: "#hero" },
-    { name: "Featured Work", href: "#projects" },
-    { name: "Expertise", href: "#skills" },
+    { name: "Engineer Profile", href: "#hero" },
+    { name: "Design Portfolio", href: "#projects" },
+    { name: "Technical Skills", href: "#skills" },
     { name: "Contact", href: "#contact" },
   ]
 
@@ -270,14 +320,55 @@ export default function Portfolio() {
     return () => window.removeEventListener("scroll", handleScroll)
   }, [])
 
+  const getSoftwareIcon = (tool: string) => {
+    const logoMap: { [key: string]: string } = {
+      SolidWorks: "/images/logos/solidworks-logo.png",
+      "Fusion 360": "/images/logos/fusion360-logo.png",
+      AutoCAD: "/images/logos/autocad-logo.png",
+      MATLAB: "/images/logos/matlab-logo.png",
+      ANSYS: "/images/logos/ansys-logo.png",
+      Abaqus: "/images/logos/abaqus-logo.png",
+      Python: "/images/logos/python-logo.png",
+      "ROS/Gazebo": "/images/logos/ros-logo.png",
+      Creo: "/images/logos/creo-logo.png",
+      CATIA: "/images/logos/catia-logo.png",
+      LabVIEW: "/images/logos/labview-logo.png",
+    }
+
+    const iconMap: { [key: string]: any } = {
+      "3D Printing": Box,
+      "CNC Machining": Cog,
+      "DFM/DFA": Wrench,
+      "IP Enclosures": Settings,
+      Mechatronics: Cpu,
+      "GD&T": Ruler,
+      "ISO Standards": FileText,
+      CMM: Ruler,
+      "URDF Modeling": Box,
+      "Additive Manufacturing": Layers,
+      "Injection Molding": Hammer,
+      "Material Selection": Settings,
+      "Structural Analysis": BarChart3,
+      "Vibration Analysis": BarChart3,
+      "Waterproof Design": Settings,
+      "Load Estimation": Calculator,
+      "Material Study": BarChart3,
+    }
+
+    return { logo: logoMap[tool], icon: iconMap[tool] || Wrench }
+  }
+
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-orange-50">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-orange-50 font-mono">
       {/* Sticky Navigation */}
       <nav className="fixed top-0 left-0 right-0 z-50 bg-white/95 backdrop-blur-md border-b border-orange-200/50 shadow-sm">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="flex justify-between items-center py-4">
             <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 rounded-full overflow-hidden shadow-md border-2 border-orange-300">
+              <button
+                onClick={() => setShowPhotoModal(true)}
+                className="w-10 h-10 rounded-full overflow-hidden shadow-md border-2 border-orange-300 hover:border-orange-400 transition-colors cursor-pointer"
+              >
                 <Image
                   src="/images/sanjeeth-headshot.jpeg"
                   alt="Sanjeeth Pisupati - Mechanical Design Engineer"
@@ -285,7 +376,7 @@ export default function Portfolio() {
                   height={40}
                   className="object-cover object-top w-full h-full"
                 />
-              </div>
+              </button>
               <div>
                 <h1 className="text-lg font-bold text-slate-800">Sanjeeth Pisupati</h1>
                 <p className="text-sm text-orange-600">Mechanical Design Engineer</p>
@@ -401,15 +492,16 @@ export default function Portfolio() {
               MSc Mechanical Engineering Design | University of Manchester
             </Badge>
             <h2 className="text-4xl md:text-6xl font-bold text-slate-800 mb-8 leading-tight">
-              Precision Engineering
+              Mechanical Design Engineer
               <span className="block bg-gradient-to-r from-orange-600 via-blue-600 to-orange-700 bg-clip-text text-transparent">
-                Innovative Solutions
+                CAD • Prototyping • Systems Integration
               </span>
             </h2>
             <p className="text-xl md:text-2xl text-slate-600 max-w-4xl mx-auto leading-relaxed mb-12">
-              Specialized in autonomous robotics, industrial design, and mechatronic systems. From agricultural robots
-              to marine recovery systems, I deliver mechanical solutions that bridge innovation with practical
-              engineering excellence.
+              Specialized in mechanical system design, from concept to prototype. Expert in CAD modeling, structural
+              analysis, and mechatronic integration for robotics, industrial equipment, and precision machinery. Proven
+              track record in delivering cost-effective engineering solutions that meet stringent performance
+              requirements.
             </p>
           </div>
           <div className="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-8 text-slate-600">
@@ -420,6 +512,34 @@ export default function Portfolio() {
             <div className="flex items-center bg-white/80 px-6 py-3 rounded-full shadow-sm border border-blue-100">
               <MapPin className="w-5 h-5 mr-3 text-blue-600" />
               <span className="font-medium">Manchester, UK</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Technical Capabilities Banner */}
+      <section className="py-12 px-4 sm:px-6 lg:px-8 bg-gradient-to-r from-slate-800 to-slate-900">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid md:grid-cols-4 gap-8 text-center">
+            <div className="text-white">
+              <div className="text-3xl font-bold text-orange-400 mb-2">7+</div>
+              <div className="text-sm uppercase tracking-wide text-slate-300">Complex Projects</div>
+              <div className="text-xs text-slate-400">Delivered</div>
+            </div>
+            <div className="text-white">
+              <div className="text-3xl font-bold text-blue-400 mb-2">IP68</div>
+              <div className="text-sm uppercase tracking-wide text-slate-300">Waterproof Rating</div>
+              <div className="text-xs text-slate-400">Achieved</div>
+            </div>
+            <div className="text-white">
+              <div className="text-3xl font-bold text-orange-400 mb-2">13.5%</div>
+              <div className="text-sm uppercase tracking-wide text-slate-300">Cost Reduction</div>
+              <div className="text-xs text-slate-400">Through Design</div>
+            </div>
+            <div className="text-white">
+              <div className="text-3xl font-bold text-blue-400 mb-2">80%</div>
+              <div className="text-sm uppercase tracking-wide text-slate-300">Recovery Rate</div>
+              <div className="text-xs text-slate-400">Oil Spill System</div>
             </div>
           </div>
         </div>
@@ -461,30 +581,55 @@ export default function Portfolio() {
                       <div className="absolute inset-0 bg-gradient-to-br from-orange-500/5 to-blue-500/5 z-10"></div>
 
                       <div className="relative h-full">
-                        <Image
-                          key={`${project.id}-${currentIndex}`}
-                          src={images[currentIndex] || "/placeholder.svg"}
-                          alt={`${project.title} - ${
-                            project.id === 2
-                              ? currentIndex === 0
-                                ? "External protective housing view"
-                                : "Internal PCB mounting structure"
-                              : project.id === 3
+                        {/* Video for ASHWA project */}
+                        {project.hasVideo && project.id === 1 && currentIndex === 3 && (
+                          <div className="absolute inset-0 p-6">
+                            <video
+                              controls
+                              className="w-full h-full object-contain rounded-lg"
+                              poster="/images/ashwa-prototype-testing.jpeg"
+                            >
+                              <source src={project.videoPath} type="video/mp4" />
+                              Your browser does not support the video tag.
+                            </video>
+                          </div>
+                        )}
+
+                        {/* Regular images */}
+                        {!(project.hasVideo && project.id === 1 && currentIndex === 3) && (
+                          <Image
+                            key={`${project.id}-${currentIndex}`}
+                            src={images[currentIndex] || "/placeholder.svg"}
+                            alt={`${project.title} - ${
+                              project.id === 1
                                 ? currentIndex === 0
-                                  ? "Delivery robot in closed configuration"
-                                  : "Delivery robot with open cargo compartment"
-                                : project.id === 6
+                                  ? "CAD chassis frame design showing tubular structure and wheel mounting"
+                                  : currentIndex === 1
+                                    ? "Initial concept design showing 4-wheel agricultural platform for Gazebo testing"
+                                    : currentIndex === 2
+                                      ? "Gazebo simulation model for autonomous navigation testing"
+                                      : "Physical prototype during testing phase"
+                                : project.id === 2
                                   ? currentIndex === 0
-                                    ? "External view of oil spill recovery mechanism"
-                                    : currentIndex === 1
-                                      ? "Internal skimmer plate mechanism"
-                                      : "Detailed cutaway view of complete recovery system"
-                                  : `Engineering design view ${currentIndex + 1}`
-                          }`}
-                          fill
-                          className="object-contain p-6 transition-all duration-300"
-                          style={{ objectFit: "contain" }}
-                        />
+                                    ? "External protective housing view"
+                                    : "Internal PCB mounting structure"
+                                  : project.id === 3
+                                    ? currentIndex === 0
+                                      ? "Delivery robot in closed configuration"
+                                      : "Delivery robot with open cargo compartment"
+                                    : project.id === 6
+                                      ? currentIndex === 0
+                                        ? "External view of oil spill recovery mechanism"
+                                        : currentIndex === 1
+                                          ? "Internal skimmer plate mechanism"
+                                          : "Detailed cutaway view of complete recovery system"
+                                      : `Engineering design view ${currentIndex + 1}`
+                            }`}
+                            fill
+                            className="object-contain p-6 transition-all duration-300"
+                            style={{ objectFit: "contain" }}
+                          />
+                        )}
 
                         {/* Navigation arrows for multiple images */}
                         {images.length > 1 && (
@@ -515,6 +660,17 @@ export default function Portfolio() {
                         )}
 
                         {/* Image labels */}
+                        {project.id === 1 && (
+                          <div className="absolute bottom-4 left-4 bg-white/95 rounded-lg px-4 py-2 text-sm font-medium shadow-sm border border-orange-200">
+                            {currentIndex === 0
+                              ? "CAD Chassis Design"
+                              : currentIndex === 1
+                                ? "Initial Concept Design"
+                                : currentIndex === 2
+                                  ? "Gazebo Simulation"
+                                  : "Prototype Testing"}
+                          </div>
+                        )}
                         {project.id === 2 && (
                           <div className="absolute bottom-4 left-4 bg-white/95 rounded-lg px-4 py-2 text-sm font-medium shadow-sm border border-orange-200">
                             {currentIndex === 0 ? "External Housing" : "Internal Structure"}
@@ -579,15 +735,29 @@ export default function Portfolio() {
                         <div className="mb-8">
                           <h5 className="font-bold text-slate-800 mb-4 text-lg">Tools & Technologies</h5>
                           <div className="flex flex-wrap gap-2">
-                            {project.tools.map((tool) => (
-                              <Badge
-                                key={tool}
-                                variant="secondary"
-                                className="text-sm bg-gradient-to-r from-orange-100 to-blue-100 text-slate-700 border-orange-200 px-3 py-1"
-                              >
-                                {tool}
-                              </Badge>
-                            ))}
+                            {project.tools.map((tool) => {
+                              const { logo, icon: IconComponent } = getSoftwareIcon(tool)
+                              return (
+                                <Badge
+                                  key={tool}
+                                  variant="secondary"
+                                  className="text-sm bg-gradient-to-r from-orange-100 to-blue-100 text-slate-700 border-orange-200 px-3 py-1 flex items-center gap-2"
+                                >
+                                  {logo ? (
+                                    <Image
+                                      src={logo || "/placeholder.svg"}
+                                      alt={`${tool} logo`}
+                                      width={16}
+                                      height={16}
+                                      className="w-4 h-4 object-contain"
+                                    />
+                                  ) : (
+                                    <IconComponent className="w-3 h-3" />
+                                  )}
+                                  {tool}
+                                </Badge>
+                              )
+                            })}
                           </div>
                         </div>
 
@@ -597,7 +767,7 @@ export default function Portfolio() {
                             className="bg-gradient-to-r from-orange-600 to-blue-600 hover:from-orange-700 hover:to-blue-700 text-white shadow-lg hover:shadow-xl transition-all duration-300"
                           >
                             Learn More
-                            <ExternalLink className="w-4 h-4 ml-2" />
+                            <ArrowRight className="w-4 h-4 ml-2" />
                           </Button>
                         )}
 
@@ -706,22 +876,36 @@ export default function Portfolio() {
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {skills.map((skill, index) => (
-              <div
-                key={skill}
-                className={`bg-gradient-to-br ${
-                  index % 4 === 0
-                    ? "from-orange-500/15 to-red-500/15 border-orange-500/30"
-                    : index % 4 === 1
-                      ? "from-red-500/15 to-pink-500/15 border-red-500/30"
-                      : index % 4 === 2
-                        ? "from-pink-500/15 to-purple-500/15 border-pink-500/30"
-                        : "from-purple-500/15 to-blue-500/15 border-blue-500/30"
-                } p-6 rounded-xl border backdrop-blur-sm hover:shadow-lg hover:scale-105 transition-all duration-300`}
-              >
-                <span className="text-white font-semibold text-lg">{skill}</span>
-              </div>
-            ))}
+            {skills.map((skill, index) => {
+              const { logo, icon: IconComponent } = getSoftwareIcon(skill)
+              return (
+                <div
+                  key={skill}
+                  className={`bg-gradient-to-br ${
+                    index % 4 === 0
+                      ? "from-orange-500/15 to-red-500/15 border-orange-500/30"
+                      : index % 4 === 1
+                        ? "from-red-500/15 to-pink-500/15 border-red-500/30"
+                        : index % 4 === 2
+                          ? "from-pink-500/15 to-purple-500/15 border-pink-500/30"
+                          : "from-purple-500/15 to-blue-500/15 border-blue-500/30"
+                  } p-6 rounded-xl border backdrop-blur-sm hover:shadow-lg hover:scale-105 transition-all duration-300 flex items-center space-x-3`}
+                >
+                  {logo ? (
+                    <Image
+                      src={logo || "/placeholder.svg"}
+                      alt={`${skill} logo`}
+                      width={24}
+                      height={24}
+                      className="w-6 h-6 object-contain"
+                    />
+                  ) : (
+                    <IconComponent className="w-6 h-6 text-white/80" />
+                  )}
+                  <span className="text-white font-semibold text-lg">{skill}</span>
+                </div>
+              )
+            })}
           </div>
         </div>
       </section>
@@ -770,27 +954,68 @@ export default function Portfolio() {
       {/* Footer */}
       <footer className="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white py-16 px-4 sm:px-6 lg:px-8">
         <div className="max-w-7xl mx-auto text-center">
-          <div className="flex items-center justify-center space-x-4 mb-8">
-            <div className="w-12 h-12 rounded-full overflow-hidden shadow-lg border-2 border-orange-300">
-              <Image
-                src="/images/sanjeeth-headshot.jpeg"
-                alt="Sanjeeth Pisupati - Mechanical Design Engineer"
-                width={48}
-                height={48}
-                className="object-cover object-top w-full h-full"
-              />
-            </div>
-            <span className="text-2xl font-bold">Sanjeeth Pisupati</span>
-          </div>
-          <p className="text-orange-200 mb-6 text-lg">
-            MSc Mechanical Engineering Design | Precision Engineering Solutions
-          </p>
-          <p className="text-slate-400">© 2025 Sanjeeth Pisupati. All rights reserved.</p>
-          <p className="text-slate-500 text-sm mt-4">
-            Note: Some project details are limited due to IP and confidentiality agreements.
-          </p>
+          <button
+            onClick={() => setShowPhotoModal(true)}
+            className="w-12 h-12 rounded-full overflow-hidden shadow-lg border-2 border-orange-300 hover:border-orange-400 transition-colors cursor-pointer"
+          >
+            <Image
+              src="/images/sanjeeth-headshot.jpeg"
+              alt="Sanjeeth Pisupati - Mechanical Design Engineer"
+              width={48}
+              height={48}
+              className="object-cover object-top w-full h-full"
+            />
+          </button>
+          <span className="text-2xl font-bold">Sanjeeth Pisupati</span>
         </div>
+        <p className="text-orange-200 mb-6 text-lg">
+          MSc Mechanical Engineering Design | Precision Engineering Solutions
+        </p>
+        <p className="text-slate-400">© 2025 Sanjeeth Pisupati. All rights reserved.</p>
+        <p className="text-slate-500 text-sm mt-4">
+          Note: Some project details are limited due to IP and confidentiality agreements.
+        </p>
       </footer>
+
+      {/* Photo Modal */}
+      {showPhotoModal && (
+        <div
+          className="fixed inset-0 bg-black/80 backdrop-blur-sm z-[100] flex items-center justify-center p-4"
+          onClick={() => setShowPhotoModal(false)}
+        >
+          <div
+            className="relative bg-white rounded-2xl p-6 max-w-md w-full shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <button
+              onClick={() => setShowPhotoModal(false)}
+              className="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center transition-colors"
+              aria-label="Close photo"
+            >
+              <X className="w-4 h-4 text-slate-600" />
+            </button>
+
+            <div className="text-center">
+              <div className="w-64 h-64 mx-auto rounded-2xl overflow-hidden shadow-lg mb-4">
+                <Image
+                  src="/images/sanjeeth-headshot.jpeg"
+                  alt="Sanjeeth Pisupati - Mechanical Design Engineer"
+                  width={256}
+                  height={256}
+                  className="object-cover object-top w-full h-full"
+                />
+              </div>
+              <h3 className="text-xl font-bold text-slate-800 mb-2">Sanjeeth Pisupati</h3>
+              <p className="text-orange-600 font-medium mb-4">Mechanical Design Engineer</p>
+              <p className="text-sm text-slate-600">
+                MSc Mechanical Engineering Design
+                <br />
+                University of Manchester
+              </p>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }

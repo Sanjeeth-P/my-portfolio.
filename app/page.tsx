@@ -23,15 +23,24 @@ import {
   Layers,
   Ruler,
   Hammer,
+  Download,
 } from "lucide-react"
 import Image from "next/image"
 import { useState, useEffect } from "react"
+import { generatePortfolioPDF } from "@/lib/generate-pdf"
 
 export default function Portfolio() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [activeSection, setActiveSection] = useState("hero")
   const [expandedProject, setExpandedProject] = useState<number | null>(null)
   const [showPhotoModal, setShowPhotoModal] = useState(false)
+  const [isGeneratingPDF, setIsGeneratingPDF] = useState(false)
+
+  const handleDownloadPDF = async () => {
+    setIsGeneratingPDF(true)
+    await generatePortfolioPDF()
+    setIsGeneratingPDF(false)
+  }
 
   const projects = [
     {
@@ -403,6 +412,16 @@ export default function Portfolio() {
               <Button
                 variant="outline"
                 size="sm"
+                onClick={handleDownloadPDF}
+                disabled={isGeneratingPDF}
+                className="border-purple-300 text-purple-700 hover:bg-purple-50 hover:border-purple-400 bg-transparent"
+              >
+                <Download className="w-4 h-4 mr-2" />
+                {isGeneratingPDF ? "Generating..." : "Download PDF"}
+              </Button>
+              <Button
+                variant="outline"
+                size="sm"
                 onClick={() => scrollToSection("#contact")}
                 className="border-orange-300 text-orange-700 hover:bg-orange-50 hover:border-orange-400"
               >
@@ -444,12 +463,22 @@ export default function Portfolio() {
                     {item.name}
                   </button>
                 ))}
-                <div className="flex space-x-3 px-3 pt-3 border-t border-orange-200/50">
+                <div className="flex flex-col space-y-3 px-3 pt-3 border-t border-orange-200/50">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={handleDownloadPDF}
+                    disabled={isGeneratingPDF}
+                    className="border-purple-300 text-purple-700 hover:bg-purple-50 w-full bg-transparent"
+                  >
+                    <Download className="w-4 h-4 mr-2" />
+                    {isGeneratingPDF ? "Generating..." : "Download PDF"}
+                  </Button>
                   <Button
                     variant="outline"
                     size="sm"
                     onClick={() => scrollToSection("#contact")}
-                    className="border-orange-300 text-orange-700 hover:bg-orange-50"
+                    className="border-orange-300 text-orange-700 hover:bg-orange-50 w-full"
                   >
                     <Mail className="w-4 h-4 mr-2" />
                     Contact
@@ -458,7 +487,7 @@ export default function Portfolio() {
                     variant="outline"
                     size="sm"
                     onClick={() => window.open("https://www.linkedin.com/in/p-s-v-sanjeeth-mithra/", "_blank")}
-                    className="border-blue-300 text-blue-700 hover:bg-blue-50"
+                    className="border-blue-300 text-blue-700 hover:bg-blue-50 w-full"
                   >
                     <Linkedin className="w-4 h-4 mr-2" />
                     LinkedIn
@@ -470,512 +499,546 @@ export default function Portfolio() {
         </div>
       </nav>
 
-      {/* Hero Section */}
-      <section id="hero" className="relative pt-24 pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden">
-        {/* Background Pattern */}
-        <div className="absolute inset-0 bg-gradient-to-br from-slate-50 via-blue-50 to-orange-50">
+      {/* Main Portfolio Content */}
+      <div id="portfolio-content">
+        {/* Hero Section */}
+        <section id="hero" className="relative pt-24 pb-20 px-4 sm:px-6 lg:px-8 overflow-hidden">
+          {/* Background Pattern */}
+          <div className="absolute inset-0 bg-gradient-to-br from-slate-50 via-blue-50 to-orange-50">
+            <div
+              className="absolute inset-0"
+              style={{
+                backgroundImage: "radial-gradient(circle at 1px 1px, rgba(249, 115, 22, 0.08) 1px, transparent 0)",
+                backgroundSize: "24px 24px",
+              }}
+            ></div>
+          </div>
+
+          <div className="relative max-w-6xl mx-auto text-center">
+            <div className="mb-12">
+              <Badge
+                variant="secondary"
+                className="mb-6 bg-white/90 text-orange-700 border-orange-200 shadow-sm px-4 py-2"
+              >
+                MSc Mechanical Engineering Design | University of Manchester
+              </Badge>
+              <h2 className="text-4xl md:text-6xl font-bold text-slate-800 mb-8 leading-tight">
+                Mechanical Design Engineer
+                <span className="block bg-gradient-to-r from-orange-600 via-blue-600 to-orange-700 bg-clip-text text-transparent">
+                  CAD • Prototyping • Systems Integration
+                </span>
+              </h2>
+              <p className="text-xl md:text-2xl text-slate-600 max-w-4xl mx-auto leading-relaxed mb-12">
+                Specialized in mechanical system design, from concept to prototype. Expert in CAD modeling, structural
+                analysis, and mechatronic integration for robotics, industrial equipment, and precision machinery.
+                Proven track record in delivering cost-effective engineering solutions that meet stringent performance
+                requirements.
+              </p>
+
+              {/* Download PDF Button in Hero */}
+              <div className="flex justify-center mb-12">
+                <Button
+                  size="lg"
+                  onClick={handleDownloadPDF}
+                  disabled={isGeneratingPDF}
+                  className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 shadow-lg hover:shadow-xl transition-all duration-300 px-8 py-4 text-lg"
+                >
+                  <Download className="w-6 h-6 mr-3" />
+                  {isGeneratingPDF ? "Generating PDF..." : "Download Portfolio as PDF"}
+                </Button>
+              </div>
+            </div>
+            <div className="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-8 text-slate-600">
+              <div className="flex items-center bg-white/80 px-6 py-3 rounded-full shadow-sm border border-orange-100">
+                <Mail className="w-5 h-5 mr-3 text-orange-600" />
+                <span className="font-medium">pisupatisanjeeth@gmail.com</span>
+              </div>
+              <div className="flex items-center bg-white/80 px-6 py-3 rounded-full shadow-sm border border-blue-100">
+                <MapPin className="w-5 h-5 mr-3 text-blue-600" />
+                <span className="font-medium">Manchester, UK</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Technical Capabilities Banner */}
+        <section className="py-12 px-4 sm:px-6 lg:px-8 bg-gradient-to-r from-slate-800 to-slate-900">
+          <div className="max-w-7xl mx-auto">
+            <div className="grid md:grid-cols-4 gap-8 text-center">
+              <div className="text-white">
+                <div className="text-3xl font-bold text-orange-400 mb-2">7+</div>
+                <div className="text-sm uppercase tracking-wide text-slate-300">Complex Projects</div>
+                <div className="text-xs text-slate-400">Delivered</div>
+              </div>
+              <div className="text-white">
+                <div className="text-3xl font-bold text-blue-400 mb-2">IP68</div>
+                <div className="text-sm uppercase tracking-wide text-slate-300">Waterproof Rating</div>
+                <div className="text-xs text-slate-400">Achieved</div>
+              </div>
+              <div className="text-white">
+                <div className="text-3xl font-bold text-orange-400 mb-2">13.5%</div>
+                <div className="text-sm uppercase tracking-wide text-slate-300">Cost Reduction</div>
+                <div className="text-xs text-slate-400">Through Design</div>
+              </div>
+              <div className="text-white">
+                <div className="text-3xl font-bold text-blue-400 mb-2">80%</div>
+                <div className="text-sm uppercase tracking-wide text-slate-300">Recovery Rate</div>
+                <div className="text-xs text-slate-400">Oil Spill System</div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Section Divider */}
+        <div className="h-px bg-gradient-to-r from-transparent via-orange-200 to-transparent"></div>
+
+        {/* Projects Section */}
+        <section id="projects" className="py-24 px-4 sm:px-6 lg:px-8 bg-white">
+          <div className="max-w-7xl mx-auto">
+            <div className="text-center mb-20">
+              <div className="inline-block p-1 bg-gradient-to-r from-orange-500 to-blue-500 rounded-full mb-6">
+                <div className="bg-white px-8 py-3 rounded-full">
+                  <span className="bg-gradient-to-r from-orange-600 to-blue-600 bg-clip-text text-transparent font-bold text-lg">
+                    FEATURED WORK
+                  </span>
+                </div>
+              </div>
+              <h3 className="text-4xl md:text-5xl font-bold text-slate-800 mb-6">Engineering Excellence</h3>
+              <p className="text-xl text-slate-600 max-w-3xl mx-auto">
+                A showcase of mechanical design innovation across diverse engineering challenges
+              </p>
+            </div>
+
+            <div className="grid gap-12">
+              {projects.map((project, index) => {
+                const images = project.additionalImages ? [project.image, ...project.additionalImages] : [project.image]
+                const currentIndex = getCurrentImageIndex(project.id)
+                const isExpanded = expandedProject === project.id
+
+                return (
+                  <Card
+                    key={project.id}
+                    className="overflow-hidden hover:shadow-2xl transition-all duration-500 border-0 shadow-lg bg-gradient-to-br from-white to-slate-50/30"
+                  >
+                    <div className={`grid lg:grid-cols-2 gap-8 ${index % 2 === 1 ? "lg:grid-flow-col-dense" : ""}`}>
+                      <div className={`relative h-96 ${index % 2 === 1 ? "lg:col-start-2" : ""} group`}>
+                        <div className="absolute inset-0 bg-gradient-to-br from-orange-500/5 to-blue-500/5 z-10"></div>
+
+                        <div className="relative h-full">
+                          {/* Video for ASHWA project */}
+                          {project.hasVideo && project.id === 1 && currentIndex === 3 && (
+                            <div className="absolute inset-0 p-6">
+                              <video
+                                controls
+                                className="w-full h-full object-contain rounded-lg"
+                                poster="/images/ashwa-prototype-testing.jpeg"
+                              >
+                                <source src={project.videoPath} type="video/mp4" />
+                                Your browser does not support the video tag.
+                              </video>
+                            </div>
+                          )}
+
+                          {/* Regular images */}
+                          {!(project.hasVideo && project.id === 1 && currentIndex === 3) && (
+                            <Image
+                              key={`${project.id}-${currentIndex}`}
+                              src={images[currentIndex] || "/placeholder.svg"}
+                              alt={`${project.title} - ${
+                                project.id === 1
+                                  ? currentIndex === 0
+                                    ? "CAD chassis frame design showing tubular structure and wheel mounting"
+                                    : currentIndex === 1
+                                      ? "Initial concept design showing 4-wheel agricultural platform for Gazebo testing"
+                                      : currentIndex === 2
+                                        ? "Gazebo simulation model for autonomous navigation testing"
+                                        : "Physical prototype during testing phase"
+                                  : project.id === 2
+                                    ? currentIndex === 0
+                                      ? "External protective housing view"
+                                      : "Internal PCB mounting structure"
+                                    : project.id === 3
+                                      ? currentIndex === 0
+                                        ? "Delivery robot in closed configuration"
+                                        : "Delivery robot with open cargo compartment"
+                                      : project.id === 6
+                                        ? currentIndex === 0
+                                          ? "External view of oil spill recovery mechanism"
+                                          : currentIndex === 1
+                                            ? "Internal skimmer plate mechanism"
+                                            : "Detailed cutaway view of complete recovery system"
+                                        : `Engineering design view ${currentIndex + 1}`
+                              }`}
+                              fill
+                              className="object-contain p-6 transition-all duration-300"
+                              style={{ objectFit: "contain" }}
+                            />
+                          )}
+
+                          {/* Navigation arrows for multiple images */}
+                          {images.length > 1 && (
+                            <>
+                              <button
+                                onClick={(e) => {
+                                  e.preventDefault()
+                                  e.stopPropagation()
+                                  prevImage(project.id, images.length)
+                                }}
+                                className="absolute left-4 top-1/2 transform -translate-y-1/2 bg-white/95 hover:bg-white rounded-full p-3 shadow-lg transition-all duration-200 opacity-0 group-hover:opacity-100 z-20 border border-orange-200"
+                                aria-label="Previous image"
+                              >
+                                <ChevronLeft className="w-6 h-6 text-slate-700" />
+                              </button>
+                              <button
+                                onClick={(e) => {
+                                  e.preventDefault()
+                                  e.stopPropagation()
+                                  nextImage(project.id, images.length)
+                                }}
+                                className="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white/95 hover:bg-white rounded-full p-3 shadow-lg transition-all duration-200 opacity-0 group-hover:opacity-100 z-20 border border-orange-200"
+                                aria-label="Next image"
+                              >
+                                <ChevronRight className="w-6 h-6 text-slate-700" />
+                              </button>
+                            </>
+                          )}
+
+                          {/* Image labels */}
+                          {project.id === 1 && (
+                            <div className="absolute bottom-4 left-4 bg-white/95 rounded-lg px-4 py-2 text-sm font-medium shadow-sm border border-orange-200">
+                              {currentIndex === 0
+                                ? "CAD Chassis Design"
+                                : currentIndex === 1
+                                  ? "Initial Concept Design"
+                                  : currentIndex === 2
+                                    ? "Gazebo Simulation"
+                                    : "Prototype Testing"}
+                            </div>
+                          )}
+                          {project.id === 2 && (
+                            <div className="absolute bottom-4 left-4 bg-white/95 rounded-lg px-4 py-2 text-sm font-medium shadow-sm border border-orange-200">
+                              {currentIndex === 0 ? "External Housing" : "Internal Structure"}
+                            </div>
+                          )}
+                          {project.id === 3 && (
+                            <div className="absolute bottom-4 left-4 bg-white/95 rounded-lg px-4 py-2 text-sm font-medium shadow-sm border border-orange-200">
+                              {currentIndex === 0 ? "Closed Configuration" : "Open Configuration"}
+                            </div>
+                          )}
+                          {project.id === 6 && (
+                            <div className="absolute bottom-4 left-4 bg-white/95 rounded-lg px-4 py-2 text-sm font-medium shadow-sm border border-orange-200">
+                              {currentIndex === 0
+                                ? "External View"
+                                : currentIndex === 1
+                                  ? "Internal Mechanism"
+                                  : "Cutaway View"}
+                            </div>
+                          )}
+
+                          {/* Dot indicators */}
+                          {images.length > 1 && (
+                            <div className="absolute bottom-4 right-4 flex space-x-2 z-20">
+                              {images.map((_, i) => (
+                                <button
+                                  key={i}
+                                  className={`h-3 w-3 rounded-full transition-all duration-200 ${
+                                    i === currentIndex ? "bg-orange-600 scale-110" : "bg-white/70 hover:bg-white/90"
+                                  }`}
+                                  onClick={(e) => {
+                                    e.preventDefault()
+                                    e.stopPropagation()
+                                    setCurrentImageIndex(project.id, i)
+                                  }}
+                                  aria-label={`View image ${i + 1}`}
+                                />
+                              ))}
+                            </div>
+                          )}
+                        </div>
+                      </div>
+
+                      <div className="p-8 lg:p-12">
+                        <CardHeader className="p-0 mb-8">
+                          <div className="flex items-center justify-between mb-4">
+                            <Badge
+                              variant="outline"
+                              className="text-orange-700 border-orange-300 bg-orange-50 px-3 py-1"
+                            >
+                              {project.role}
+                            </Badge>
+                            <Badge variant="secondary" className="text-slate-600 bg-slate-100 px-3 py-1">
+                              {project.category}
+                            </Badge>
+                          </div>
+                          <CardTitle className="text-2xl lg:text-3xl mb-4 text-slate-800 leading-tight">
+                            {project.title}
+                          </CardTitle>
+                          <CardDescription className="text-lg text-slate-600 leading-relaxed">
+                            {project.shortDescription}
+                          </CardDescription>
+                        </CardHeader>
+
+                        <CardContent className="p-0">
+                          <div className="mb-8">
+                            <h5 className="font-bold text-slate-800 mb-4 text-lg">Tools & Technologies</h5>
+                            <div className="flex flex-wrap gap-2">
+                              {project.tools.map((tool) => {
+                                const { logo, icon: IconComponent } = getSoftwareIcon(tool)
+                                return (
+                                  <Badge
+                                    key={tool}
+                                    variant="secondary"
+                                    className="text-sm bg-gradient-to-r from-orange-100 to-blue-100 text-slate-700 border-orange-200 px-3 py-1 flex items-center gap-2"
+                                  >
+                                    {logo ? (
+                                      <Image
+                                        src={logo || "/placeholder.svg"}
+                                        alt={`${tool} logo`}
+                                        width={16}
+                                        height={16}
+                                        className="w-4 h-4 object-contain"
+                                      />
+                                    ) : (
+                                      <IconComponent className="w-3 h-3" />
+                                    )}
+                                    {tool}
+                                  </Badge>
+                                )
+                              })}
+                            </div>
+                          </div>
+
+                          {!isExpanded && (
+                            <Button
+                              onClick={() => setExpandedProject(project.id)}
+                              className="bg-gradient-to-r from-orange-600 to-blue-600 hover:from-orange-700 hover:to-blue-700 text-white shadow-lg hover:shadow-xl transition-all duration-300"
+                            >
+                              Learn More
+                              <ArrowRight className="w-4 h-4 ml-2" />
+                            </Button>
+                          )}
+
+                          {isExpanded && (
+                            <div className="space-y-8 animate-in slide-in-from-top-4 duration-500">
+                              {project.note && (
+                                <div className="p-4 bg-amber-50 border border-amber-200 rounded-lg">
+                                  <p className="text-sm text-amber-800 italic">
+                                    <span className="font-medium">Note:</span> {project.note}
+                                  </p>
+                                </div>
+                              )}
+
+                              <div className="grid md:grid-cols-2 gap-8">
+                                <div className="bg-gradient-to-br from-red-50 to-pink-50 p-6 rounded-xl border border-red-100">
+                                  <h5 className="font-bold text-slate-800 mb-4 flex items-center text-lg">
+                                    <span className="w-3 h-3 bg-red-500 rounded-full mr-3"></span>
+                                    Key Challenges
+                                  </h5>
+                                  <ul className="text-slate-600 space-y-3">
+                                    {project.challenges.map((challenge, idx) => (
+                                      <li key={idx} className="flex items-start">
+                                        <span className="w-2 h-2 bg-orange-500 rounded-full mt-2 mr-3 flex-shrink-0"></span>
+                                        <span className="leading-relaxed">{challenge}</span>
+                                      </li>
+                                    ))}
+                                  </ul>
+                                </div>
+
+                                <div className="bg-gradient-to-br from-green-50 to-emerald-50 p-6 rounded-xl border border-green-100">
+                                  <h5 className="font-bold text-slate-800 mb-4 flex items-center text-lg">
+                                    <span className="w-3 h-3 bg-green-500 rounded-full mr-3"></span>
+                                    Impact & Results
+                                  </h5>
+                                  <ul className="text-slate-600 space-y-3">
+                                    {project.impact.map((impact, idx) => (
+                                      <li key={idx} className="flex items-start">
+                                        <span className="w-2 h-2 bg-green-500 rounded-full mt-2 mr-3 flex-shrink-0"></span>
+                                        <span className="leading-relaxed">{impact}</span>
+                                      </li>
+                                    ))}
+                                  </ul>
+                                </div>
+                              </div>
+
+                              <div className="flex space-x-4 pt-4">
+                                <Button
+                                  onClick={() => setExpandedProject(null)}
+                                  variant="outline"
+                                  className="border-slate-300 text-slate-600 hover:bg-slate-50"
+                                >
+                                  Show Less
+                                </Button>
+                                <Button
+                                  variant="outline"
+                                  className="border-orange-300 text-orange-700 hover:bg-orange-50 bg-transparent"
+                                  disabled
+                                >
+                                  <FileText className="w-4 h-4 mr-2" />
+                                  Case Study PDF
+                                  <span className="text-xs ml-2">(Coming Soon)</span>
+                                </Button>
+                              </div>
+                            </div>
+                          )}
+                        </CardContent>
+                      </div>
+                    </div>
+                  </Card>
+                )
+              })}
+            </div>
+          </div>
+        </section>
+
+        {/* Section Divider */}
+        <div className="h-px bg-gradient-to-r from-transparent via-blue-200 to-transparent"></div>
+
+        {/* Skills Section */}
+        <section
+          id="skills"
+          className="py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-slate-800 via-slate-900 to-slate-800 relative overflow-hidden"
+        >
+          {/* Background Pattern */}
           <div
             className="absolute inset-0"
             style={{
               backgroundImage: "radial-gradient(circle at 1px 1px, rgba(249, 115, 22, 0.08) 1px, transparent 0)",
-              backgroundSize: "24px 24px",
+              backgroundSize: "32px 32px",
             }}
           ></div>
-        </div>
 
-        <div className="relative max-w-6xl mx-auto text-center">
-          <div className="mb-12">
-            <Badge
-              variant="secondary"
-              className="mb-6 bg-white/90 text-orange-700 border-orange-200 shadow-sm px-4 py-2"
-            >
-              MSc Mechanical Engineering Design | University of Manchester
-            </Badge>
-            <h2 className="text-4xl md:text-6xl font-bold text-slate-800 mb-8 leading-tight">
-              Mechanical Design Engineer
-              <span className="block bg-gradient-to-r from-orange-600 via-blue-600 to-orange-700 bg-clip-text text-transparent">
-                CAD • Prototyping • Systems Integration
-              </span>
-            </h2>
-            <p className="text-xl md:text-2xl text-slate-600 max-w-4xl mx-auto leading-relaxed mb-12">
-              Specialized in mechanical system design, from concept to prototype. Expert in CAD modeling, structural
-              analysis, and mechatronic integration for robotics, industrial equipment, and precision machinery. Proven
-              track record in delivering cost-effective engineering solutions that meet stringent performance
-              requirements.
-            </p>
-          </div>
-          <div className="flex flex-col sm:flex-row items-center justify-center space-y-4 sm:space-y-0 sm:space-x-8 text-slate-600">
-            <div className="flex items-center bg-white/80 px-6 py-3 rounded-full shadow-sm border border-orange-100">
-              <Mail className="w-5 h-5 mr-3 text-orange-600" />
-              <span className="font-medium">pisupatisanjeeth@gmail.com</span>
-            </div>
-            <div className="flex items-center bg-white/80 px-6 py-3 rounded-full shadow-sm border border-blue-100">
-              <MapPin className="w-5 h-5 mr-3 text-blue-600" />
-              <span className="font-medium">Manchester, UK</span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Technical Capabilities Banner */}
-      <section className="py-12 px-4 sm:px-6 lg:px-8 bg-gradient-to-r from-slate-800 to-slate-900">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid md:grid-cols-4 gap-8 text-center">
-            <div className="text-white">
-              <div className="text-3xl font-bold text-orange-400 mb-2">7+</div>
-              <div className="text-sm uppercase tracking-wide text-slate-300">Complex Projects</div>
-              <div className="text-xs text-slate-400">Delivered</div>
-            </div>
-            <div className="text-white">
-              <div className="text-3xl font-bold text-blue-400 mb-2">IP68</div>
-              <div className="text-sm uppercase tracking-wide text-slate-300">Waterproof Rating</div>
-              <div className="text-xs text-slate-400">Achieved</div>
-            </div>
-            <div className="text-white">
-              <div className="text-3xl font-bold text-orange-400 mb-2">13.5%</div>
-              <div className="text-sm uppercase tracking-wide text-slate-300">Cost Reduction</div>
-              <div className="text-xs text-slate-400">Through Design</div>
-            </div>
-            <div className="text-white">
-              <div className="text-3xl font-bold text-blue-400 mb-2">80%</div>
-              <div className="text-sm uppercase tracking-wide text-slate-300">Recovery Rate</div>
-              <div className="text-xs text-slate-400">Oil Spill System</div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Section Divider */}
-      <div className="h-px bg-gradient-to-r from-transparent via-orange-200 to-transparent"></div>
-
-      {/* Projects Section */}
-      <section id="projects" className="py-24 px-4 sm:px-6 lg:px-8 bg-white">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-20">
-            <div className="inline-block p-1 bg-gradient-to-r from-orange-500 to-blue-500 rounded-full mb-6">
-              <div className="bg-white px-8 py-3 rounded-full">
-                <span className="bg-gradient-to-r from-orange-600 to-blue-600 bg-clip-text text-transparent font-bold text-lg">
-                  FEATURED WORK
-                </span>
-              </div>
-            </div>
-            <h3 className="text-4xl md:text-5xl font-bold text-slate-800 mb-6">Engineering Excellence</h3>
-            <p className="text-xl text-slate-600 max-w-3xl mx-auto">
-              A showcase of mechanical design innovation across diverse engineering challenges
-            </p>
-          </div>
-
-          <div className="grid gap-12">
-            {projects.map((project, index) => {
-              const images = project.additionalImages ? [project.image, ...project.additionalImages] : [project.image]
-              const currentIndex = getCurrentImageIndex(project.id)
-              const isExpanded = expandedProject === project.id
-
-              return (
-                <Card
-                  key={project.id}
-                  className="overflow-hidden hover:shadow-2xl transition-all duration-500 border-0 shadow-lg bg-gradient-to-br from-white to-slate-50/30"
-                >
-                  <div className={`grid lg:grid-cols-2 gap-8 ${index % 2 === 1 ? "lg:grid-flow-col-dense" : ""}`}>
-                    <div className={`relative h-96 ${index % 2 === 1 ? "lg:col-start-2" : ""} group`}>
-                      <div className="absolute inset-0 bg-gradient-to-br from-orange-500/5 to-blue-500/5 z-10"></div>
-
-                      <div className="relative h-full">
-                        {/* Video for ASHWA project */}
-                        {project.hasVideo && project.id === 1 && currentIndex === 3 && (
-                          <div className="absolute inset-0 p-6">
-                            <video
-                              controls
-                              className="w-full h-full object-contain rounded-lg"
-                              poster="/images/ashwa-prototype-testing.jpeg"
-                            >
-                              <source src={project.videoPath} type="video/mp4" />
-                              Your browser does not support the video tag.
-                            </video>
-                          </div>
-                        )}
-
-                        {/* Regular images */}
-                        {!(project.hasVideo && project.id === 1 && currentIndex === 3) && (
-                          <Image
-                            key={`${project.id}-${currentIndex}`}
-                            src={images[currentIndex] || "/placeholder.svg"}
-                            alt={`${project.title} - ${
-                              project.id === 1
-                                ? currentIndex === 0
-                                  ? "CAD chassis frame design showing tubular structure and wheel mounting"
-                                  : currentIndex === 1
-                                    ? "Initial concept design showing 4-wheel agricultural platform for Gazebo testing"
-                                    : currentIndex === 2
-                                      ? "Gazebo simulation model for autonomous navigation testing"
-                                      : "Physical prototype during testing phase"
-                                : project.id === 2
-                                  ? currentIndex === 0
-                                    ? "External protective housing view"
-                                    : "Internal PCB mounting structure"
-                                  : project.id === 3
-                                    ? currentIndex === 0
-                                      ? "Delivery robot in closed configuration"
-                                      : "Delivery robot with open cargo compartment"
-                                    : project.id === 6
-                                      ? currentIndex === 0
-                                        ? "External view of oil spill recovery mechanism"
-                                        : currentIndex === 1
-                                          ? "Internal skimmer plate mechanism"
-                                          : "Detailed cutaway view of complete recovery system"
-                                      : `Engineering design view ${currentIndex + 1}`
-                            }`}
-                            fill
-                            className="object-contain p-6 transition-all duration-300"
-                            style={{ objectFit: "contain" }}
-                          />
-                        )}
-
-                        {/* Navigation arrows for multiple images */}
-                        {images.length > 1 && (
-                          <>
-                            <button
-                              onClick={(e) => {
-                                e.preventDefault()
-                                e.stopPropagation()
-                                prevImage(project.id, images.length)
-                              }}
-                              className="absolute left-4 top-1/2 transform -translate-y-1/2 bg-white/95 hover:bg-white rounded-full p-3 shadow-lg transition-all duration-200 opacity-0 group-hover:opacity-100 z-20 border border-orange-200"
-                              aria-label="Previous image"
-                            >
-                              <ChevronLeft className="w-6 h-6 text-slate-700" />
-                            </button>
-                            <button
-                              onClick={(e) => {
-                                e.preventDefault()
-                                e.stopPropagation()
-                                nextImage(project.id, images.length)
-                              }}
-                              className="absolute right-4 top-1/2 transform -translate-y-1/2 bg-white/95 hover:bg-white rounded-full p-3 shadow-lg transition-all duration-200 opacity-0 group-hover:opacity-100 z-20 border border-orange-200"
-                              aria-label="Next image"
-                            >
-                              <ChevronRight className="w-6 h-6 text-slate-700" />
-                            </button>
-                          </>
-                        )}
-
-                        {/* Image labels */}
-                        {project.id === 1 && (
-                          <div className="absolute bottom-4 left-4 bg-white/95 rounded-lg px-4 py-2 text-sm font-medium shadow-sm border border-orange-200">
-                            {currentIndex === 0
-                              ? "CAD Chassis Design"
-                              : currentIndex === 1
-                                ? "Initial Concept Design"
-                                : currentIndex === 2
-                                  ? "Gazebo Simulation"
-                                  : "Prototype Testing"}
-                          </div>
-                        )}
-                        {project.id === 2 && (
-                          <div className="absolute bottom-4 left-4 bg-white/95 rounded-lg px-4 py-2 text-sm font-medium shadow-sm border border-orange-200">
-                            {currentIndex === 0 ? "External Housing" : "Internal Structure"}
-                          </div>
-                        )}
-                        {project.id === 3 && (
-                          <div className="absolute bottom-4 left-4 bg-white/95 rounded-lg px-4 py-2 text-sm font-medium shadow-sm border border-orange-200">
-                            {currentIndex === 0 ? "Closed Configuration" : "Open Configuration"}
-                          </div>
-                        )}
-                        {project.id === 6 && (
-                          <div className="absolute bottom-4 left-4 bg-white/95 rounded-lg px-4 py-2 text-sm font-medium shadow-sm border border-orange-200">
-                            {currentIndex === 0
-                              ? "External View"
-                              : currentIndex === 1
-                                ? "Internal Mechanism"
-                                : "Cutaway View"}
-                          </div>
-                        )}
-
-                        {/* Dot indicators */}
-                        {images.length > 1 && (
-                          <div className="absolute bottom-4 right-4 flex space-x-2 z-20">
-                            {images.map((_, i) => (
-                              <button
-                                key={i}
-                                className={`h-3 w-3 rounded-full transition-all duration-200 ${
-                                  i === currentIndex ? "bg-orange-600 scale-110" : "bg-white/70 hover:bg-white/90"
-                                }`}
-                                onClick={(e) => {
-                                  e.preventDefault()
-                                  e.stopPropagation()
-                                  setCurrentImageIndex(project.id, i)
-                                }}
-                                aria-label={`View image ${i + 1}`}
-                              />
-                            ))}
-                          </div>
-                        )}
-                      </div>
-                    </div>
-
-                    <div className="p-8 lg:p-12">
-                      <CardHeader className="p-0 mb-8">
-                        <div className="flex items-center justify-between mb-4">
-                          <Badge variant="outline" className="text-orange-700 border-orange-300 bg-orange-50 px-3 py-1">
-                            {project.role}
-                          </Badge>
-                          <Badge variant="secondary" className="text-slate-600 bg-slate-100 px-3 py-1">
-                            {project.category}
-                          </Badge>
-                        </div>
-                        <CardTitle className="text-2xl lg:text-3xl mb-4 text-slate-800 leading-tight">
-                          {project.title}
-                        </CardTitle>
-                        <CardDescription className="text-lg text-slate-600 leading-relaxed">
-                          {project.shortDescription}
-                        </CardDescription>
-                      </CardHeader>
-
-                      <CardContent className="p-0">
-                        <div className="mb-8">
-                          <h5 className="font-bold text-slate-800 mb-4 text-lg">Tools & Technologies</h5>
-                          <div className="flex flex-wrap gap-2">
-                            {project.tools.map((tool) => {
-                              const { logo, icon: IconComponent } = getSoftwareIcon(tool)
-                              return (
-                                <Badge
-                                  key={tool}
-                                  variant="secondary"
-                                  className="text-sm bg-gradient-to-r from-orange-100 to-blue-100 text-slate-700 border-orange-200 px-3 py-1 flex items-center gap-2"
-                                >
-                                  {logo ? (
-                                    <Image
-                                      src={logo || "/placeholder.svg"}
-                                      alt={`${tool} logo`}
-                                      width={16}
-                                      height={16}
-                                      className="w-4 h-4 object-contain"
-                                    />
-                                  ) : (
-                                    <IconComponent className="w-3 h-3" />
-                                  )}
-                                  {tool}
-                                </Badge>
-                              )
-                            })}
-                          </div>
-                        </div>
-
-                        {!isExpanded && (
-                          <Button
-                            onClick={() => setExpandedProject(project.id)}
-                            className="bg-gradient-to-r from-orange-600 to-blue-600 hover:from-orange-700 hover:to-blue-700 text-white shadow-lg hover:shadow-xl transition-all duration-300"
-                          >
-                            Learn More
-                            <ArrowRight className="w-4 h-4 ml-2" />
-                          </Button>
-                        )}
-
-                        {isExpanded && (
-                          <div className="space-y-8 animate-in slide-in-from-top-4 duration-500">
-                            {project.note && (
-                              <div className="p-4 bg-amber-50 border border-amber-200 rounded-lg">
-                                <p className="text-sm text-amber-800 italic">
-                                  <span className="font-medium">Note:</span> {project.note}
-                                </p>
-                              </div>
-                            )}
-
-                            <div className="grid md:grid-cols-2 gap-8">
-                              <div className="bg-gradient-to-br from-red-50 to-pink-50 p-6 rounded-xl border border-red-100">
-                                <h5 className="font-bold text-slate-800 mb-4 flex items-center text-lg">
-                                  <span className="w-3 h-3 bg-red-500 rounded-full mr-3"></span>
-                                  Key Challenges
-                                </h5>
-                                <ul className="text-slate-600 space-y-3">
-                                  {project.challenges.map((challenge, idx) => (
-                                    <li key={idx} className="flex items-start">
-                                      <span className="w-2 h-2 bg-orange-500 rounded-full mt-2 mr-3 flex-shrink-0"></span>
-                                      <span className="leading-relaxed">{challenge}</span>
-                                    </li>
-                                  ))}
-                                </ul>
-                              </div>
-
-                              <div className="bg-gradient-to-br from-green-50 to-emerald-50 p-6 rounded-xl border border-green-100">
-                                <h5 className="font-bold text-slate-800 mb-4 flex items-center text-lg">
-                                  <span className="w-3 h-3 bg-green-500 rounded-full mr-3"></span>
-                                  Impact & Results
-                                </h5>
-                                <ul className="text-slate-600 space-y-3">
-                                  {project.impact.map((impact, idx) => (
-                                    <li key={idx} className="flex items-start">
-                                      <span className="w-2 h-2 bg-green-500 rounded-full mt-2 mr-3 flex-shrink-0"></span>
-                                      <span className="leading-relaxed">{impact}</span>
-                                    </li>
-                                  ))}
-                                </ul>
-                              </div>
-                            </div>
-
-                            <div className="flex space-x-4 pt-4">
-                              <Button
-                                onClick={() => setExpandedProject(null)}
-                                variant="outline"
-                                className="border-slate-300 text-slate-600 hover:bg-slate-50"
-                              >
-                                Show Less
-                              </Button>
-                              <Button
-                                variant="outline"
-                                className="border-orange-300 text-orange-700 hover:bg-orange-50 bg-transparent"
-                                disabled
-                              >
-                                <FileText className="w-4 h-4 mr-2" />
-                                Case Study PDF
-                                <span className="text-xs ml-2">(Coming Soon)</span>
-                              </Button>
-                            </div>
-                          </div>
-                        )}
-                      </CardContent>
-                    </div>
-                  </div>
-                </Card>
-              )
-            })}
-          </div>
-        </div>
-      </section>
-
-      {/* Section Divider */}
-      <div className="h-px bg-gradient-to-r from-transparent via-blue-200 to-transparent"></div>
-
-      {/* Skills Section */}
-      <section
-        id="skills"
-        className="py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-slate-800 via-slate-900 to-slate-800 relative overflow-hidden"
-      >
-        {/* Background Pattern */}
-        <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage: "radial-gradient(circle at 1px 1px, rgba(249, 115, 22, 0.08) 1px, transparent 0)",
-            backgroundSize: "32px 32px",
-          }}
-        ></div>
-
-        <div className="relative max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <div className="inline-block p-1 bg-gradient-to-r from-orange-500 to-blue-500 rounded-full mb-6">
-              <div className="bg-slate-900 px-8 py-3 rounded-full">
-                <span className="bg-gradient-to-r from-orange-400 to-blue-400 bg-clip-text text-transparent font-bold text-lg">
-                  TECHNICAL EXPERTISE
-                </span>
-              </div>
-            </div>
-            <h3 className="text-4xl md:text-5xl font-bold text-white mb-6">Engineering Toolkit</h3>
-            <p className="text-xl text-slate-300 max-w-3xl mx-auto">
-              Comprehensive skill set spanning design, manufacturing, and robotics simulation
-            </p>
-          </div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {skills.map((skill, index) => {
-              const { logo, icon: IconComponent } = getSoftwareIcon(skill)
-              return (
-                <div
-                  key={skill}
-                  className={`bg-gradient-to-br ${
-                    index % 4 === 0
-                      ? "from-orange-500/15 to-red-500/15 border-orange-500/30"
-                      : index % 4 === 1
-                        ? "from-red-500/15 to-pink-500/15 border-red-500/30"
-                        : index % 4 === 2
-                          ? "from-pink-500/15 to-purple-500/15 border-pink-500/30"
-                          : "from-purple-500/15 to-blue-500/15 border-blue-500/30"
-                  } p-6 rounded-xl border backdrop-blur-sm hover:shadow-lg hover:scale-105 transition-all duration-300 flex items-center space-x-3`}
-                >
-                  {logo ? (
-                    <Image
-                      src={logo || "/placeholder.svg"}
-                      alt={`${skill} logo`}
-                      width={24}
-                      height={24}
-                      className="w-6 h-6 object-contain"
-                    />
-                  ) : (
-                    <IconComponent className="w-6 h-6 text-white/80" />
-                  )}
-                  <span className="text-white font-semibold text-lg">{skill}</span>
+          <div className="relative max-w-7xl mx-auto">
+            <div className="text-center mb-16">
+              <div className="inline-block p-1 bg-gradient-to-r from-orange-500 to-blue-500 rounded-full mb-6">
+                <div className="bg-slate-900 px-8 py-3 rounded-full">
+                  <span className="bg-gradient-to-r from-orange-400 to-blue-400 bg-clip-text text-transparent font-bold text-lg">
+                    TECHNICAL EXPERTISE
+                  </span>
                 </div>
-              )
-            })}
-          </div>
-        </div>
-      </section>
+              </div>
+              <h3 className="text-4xl md:text-5xl font-bold text-white mb-6">Engineering Toolkit</h3>
+              <p className="text-xl text-slate-300 max-w-3xl mx-auto">
+                Comprehensive skill set spanning design, manufacturing, and robotics simulation
+              </p>
+            </div>
 
-      {/* Section Divider */}
-      <div className="h-px bg-gradient-to-r from-transparent via-orange-200 to-transparent"></div>
-
-      {/* Contact Section */}
-      <section
-        id="contact"
-        className="py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-orange-50 via-blue-50 to-slate-50 relative overflow-hidden"
-      >
-        {/* Background Elements */}
-        <div className="absolute top-10 left-10 w-32 h-32 bg-gradient-to-r from-orange-400 to-blue-400 rounded-full opacity-10 blur-3xl"></div>
-        <div className="absolute bottom-10 right-10 w-40 h-40 bg-gradient-to-r from-blue-400 to-orange-400 rounded-full opacity-10 blur-3xl"></div>
-
-        <div className="relative max-w-5xl mx-auto text-center">
-          <div className="bg-white/90 backdrop-blur-sm rounded-3xl p-12 lg:p-16 shadow-2xl border border-white/50">
-            <h3 className="text-4xl md:text-5xl font-bold text-slate-800 mb-6">Let's Collaborate</h3>
-            <p className="text-xl text-slate-600 mb-12 max-w-3xl mx-auto leading-relaxed">
-              Ready to bring innovative mechanical solutions to your next project? Let's discuss how we can work
-              together to create engineering excellence.
-            </p>
-
-            <div className="flex flex-col sm:flex-row gap-6 justify-center items-center">
-              <Button
-                size="lg"
-                className="bg-gradient-to-r from-orange-600 to-blue-600 hover:from-orange-700 hover:to-blue-700 shadow-lg hover:shadow-xl transition-all duration-300 px-8 py-4 text-lg"
-              >
-                <Mail className="w-6 h-6 mr-3" />
-                pisupatisanjeeth@gmail.com
-              </Button>
-              <Button
-                variant="outline"
-                size="lg"
-                className="border-orange-300 text-orange-700 hover:bg-gradient-to-r hover:from-orange-500 hover:to-blue-500 hover:text-white hover:border-transparent shadow-lg bg-white/80 px-8 py-4 text-lg"
-              >
-                <MapPin className="w-6 h-6 mr-3" />
-                Manchester, UK
-              </Button>
+            <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+              {skills.map((skill, index) => {
+                const { logo, icon: IconComponent } = getSoftwareIcon(skill)
+                return (
+                  <div
+                    key={skill}
+                    className={`bg-gradient-to-br ${
+                      index % 4 === 0
+                        ? "from-orange-500/15 to-red-500/15 border-orange-500/30"
+                        : index % 4 === 1
+                          ? "from-red-500/15 to-pink-500/15 border-red-500/30"
+                          : index % 4 === 2
+                            ? "from-pink-500/15 to-purple-500/15 border-pink-500/30"
+                            : "from-purple-500/15 to-blue-500/15 border-blue-500/30"
+                    } p-6 rounded-xl border backdrop-blur-sm hover:shadow-lg hover:scale-105 transition-all duration-300 flex items-center space-x-3`}
+                  >
+                    {logo ? (
+                      <Image
+                        src={logo || "/placeholder.svg"}
+                        alt={`${skill} logo`}
+                        width={24}
+                        height={24}
+                        className="w-6 h-6 object-contain"
+                      />
+                    ) : (
+                      <IconComponent className="w-6 h-6 text-white/80" />
+                    )}
+                    <span className="text-white font-semibold text-lg">{skill}</span>
+                  </div>
+                )
+              })}
             </div>
           </div>
-        </div>
-      </section>
+        </section>
 
-      {/* Footer */}
-      <footer className="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white py-16 px-4 sm:px-6 lg:px-8">
-        <div className="max-w-7xl mx-auto text-center">
-          <button
-            onClick={() => setShowPhotoModal(true)}
-            className="w-12 h-12 rounded-full overflow-hidden shadow-lg border-2 border-orange-300 hover:border-orange-400 transition-colors cursor-pointer"
-          >
-            <Image
-              src="/images/sanjeeth-headshot.jpeg"
-              alt="Sanjeeth Pisupati - Mechanical Design Engineer"
-              width={48}
-              height={48}
-              className="object-cover object-top w-full h-full"
-            />
-          </button>
-          <span className="text-2xl font-bold">Sanjeeth Pisupati</span>
-        </div>
-        <p className="text-orange-200 mb-6 text-lg">
-          MSc Mechanical Engineering Design | Precision Engineering Solutions
-        </p>
-        <p className="text-slate-400">© 2025 Sanjeeth Pisupati. All rights reserved.</p>
-        <p className="text-slate-500 text-sm mt-4">
-          Note: Some project details are limited due to IP and confidentiality agreements.
-        </p>
-      </footer>
+        {/* Section Divider */}
+        <div className="h-px bg-gradient-to-r from-transparent via-orange-200 to-transparent"></div>
+
+        {/* Contact Section */}
+        <section
+          id="contact"
+          className="py-24 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-orange-50 via-blue-50 to-slate-50 relative overflow-hidden"
+        >
+          {/* Background Elements */}
+          <div className="absolute top-10 left-10 w-32 h-32 bg-gradient-to-r from-orange-400 to-blue-400 rounded-full opacity-10 blur-3xl"></div>
+          <div className="absolute bottom-10 right-10 w-40 h-40 bg-gradient-to-r from-blue-400 to-orange-400 rounded-full opacity-10 blur-3xl"></div>
+
+          <div className="relative max-w-5xl mx-auto text-center">
+            <div className="bg-white/90 backdrop-blur-sm rounded-3xl p-12 lg:p-16 shadow-2xl border border-white/50">
+              <h3 className="text-4xl md:text-5xl font-bold text-slate-800 mb-6">Let's Collaborate</h3>
+              <p className="text-xl text-slate-600 mb-12 max-w-3xl mx-auto leading-relaxed">
+                Ready to bring innovative mechanical solutions to your next project? Let's discuss how we can work
+                together to create engineering excellence.
+              </p>
+
+              <div className="flex flex-col sm:flex-row gap-6 justify-center items-center mb-8">
+                <Button
+                  size="lg"
+                  className="bg-gradient-to-r from-orange-600 to-blue-600 hover:from-orange-700 hover:to-blue-700 shadow-lg hover:shadow-xl transition-all duration-300 px-8 py-4 text-lg"
+                >
+                  <Mail className="w-6 h-6 mr-3" />
+                  pisupatisanjeeth@gmail.com
+                </Button>
+                <Button
+                  variant="outline"
+                  size="lg"
+                  className="border-orange-300 text-orange-700 hover:bg-gradient-to-r hover:from-orange-500 hover:to-blue-500 hover:text-white hover:border-transparent shadow-lg bg-white/80 px-8 py-4 text-lg"
+                >
+                  <MapPin className="w-6 h-6 mr-3" />
+                  Manchester, UK
+                </Button>
+              </div>
+
+              {/* Additional PDF Download Button */}
+              <div className="pt-8 border-t border-slate-200">
+                <p className="text-slate-600 mb-4">Want to save this portfolio?</p>
+                <Button
+                  size="lg"
+                  onClick={handleDownloadPDF}
+                  disabled={isGeneratingPDF}
+                  variant="outline"
+                  className="border-purple-300 text-purple-700 hover:bg-purple-50 hover:border-purple-400 px-8 py-4 bg-transparent"
+                >
+                  <Download className="w-6 h-6 mr-3" />
+                  {isGeneratingPDF ? "Generating PDF..." : "Download Complete Portfolio as PDF"}
+                </Button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Footer */}
+        <footer className="bg-gradient-to-r from-slate-900 via-slate-800 to-slate-900 text-white py-16 px-4 sm:px-6 lg:px-8">
+          <div className="max-w-7xl mx-auto text-center">
+            <button
+              onClick={() => setShowPhotoModal(true)}
+              className="w-12 h-12 rounded-full overflow-hidden shadow-lg border-2 border-orange-300 hover:border-orange-400 transition-colors cursor-pointer mb-4"
+            >
+              <Image
+                src="/images/sanjeeth-headshot.jpeg"
+                alt="Sanjeeth Pisupati - Mechanical Design Engineer"
+                width={48}
+                height={48}
+                className="object-cover object-top w-full h-full"
+              />
+            </button>
+            <span className="text-2xl font-bold block mb-2">Sanjeeth Pisupati</span>
+            <p className="text-orange-200 mb-6 text-lg">
+              MSc Mechanical Engineering Design | Precision Engineering Solutions
+            </p>
+            <p className="text-slate-400">© 2025 Sanjeeth Pisupati. All rights reserved.</p>
+            <p className="text-slate-500 text-sm mt-4">
+              Note: Some project details are limited due to IP and confidentiality agreements.
+            </p>
+          </div>
+        </footer>
+      </div>
 
       {/* Photo Modal */}
       {showPhotoModal && (

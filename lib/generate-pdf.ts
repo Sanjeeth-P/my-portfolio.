@@ -176,9 +176,9 @@ export async function generatePortfolioPDF() {
           "Created comprehensive simulation environment for autonomous navigation",
         ],
         images: [
-          { src: "/images/ashwa-chassis-cad.png", label: "CAD Chassis Design" },
-          { src: "/images/ashwa-initial-concept.png", label: "Initial Concept Design" },
-          { src: "/images/ashwa-simulation.png", label: "Gazebo Simulation Model" },
+          { src: "/images/ashwa-cad-chassis.png", label: "CAD Chassis Design" },
+          { src: "/images/ashwa-navstack-prototype.png", label: "NavStack & SLAM Testing Prototype" },
+          { src: "/images/ashwa-ros-simulation.png", label: "Initial ROS Simulation Model" },
           { src: "/images/ashwa-prototype-testing.jpeg", label: "Physical Prototype Testing" },
         ],
       },
@@ -250,9 +250,11 @@ export async function generatePortfolioPDF() {
           "Successful MSc Group Project demonstration in 2025",
         ],
         images: [
-          { src: "/images/oil-spill-external.png", label: "External View of Recovery Mechanism" },
-          { src: "/images/oil-spill-internal.png", label: "Internal Skimmer Plate Mechanism" },
-          { src: "/images/oil-spill-cutaway.png", label: "Cutaway View - Complete System" },
+          { src: "/images/oil-spill-internal-mechanism.png", label: "Internal Mechanism - Disk Assembly" },
+          { src: "/images/oil-spill-3d-view.png", label: "3D View of Complete System" },
+          { src: "/images/oil-spill-chassis-cad.png", label: "Chassis CAD Model" },
+          { src: "/images/oil-spill-separation-assembly.png", label: "Oil Separation Assembly" },
+          { src: "/images/oil-spill-exploded-view.png", label: "Exploded View - All Components" },
         ],
       },
       {
@@ -416,6 +418,29 @@ export async function generatePortfolioPDF() {
           pdf.text(img.label, xPos + imgWidth / 2, currentYPos + imgHeight + 4, { align: "center" })
         }
         yPos += imgHeight * 2 + 20
+      } else if (imageCount === 5) {
+        // First image full width, then two below side by side
+        const img1 = project.images[0]
+        await addImage(img1.src, margin, yPos, pageWidth - 2 * margin, 60)
+        pdf.setFontSize(8)
+        pdf.setTextColor(100, 116, 139)
+        pdf.text(img1.label, pageWidth / 2, yPos + 64, { align: "center" })
+        yPos += 70
+
+        const imgWidth = (pageWidth - 2 * margin - 5) / 2
+        for (let i = 1; i < 5; i++) {
+          const img = project.images[i]
+          const row = Math.floor((i - 1) / 2)
+          const col = (i - 1) % 2
+          const xPos = col === 0 ? margin : margin + imgWidth + 5
+          const currentYPos = yPos + row * (50 + 8)
+
+          await addImage(img.src, xPos, currentYPos, imgWidth, 50)
+          pdf.setFontSize(7)
+          pdf.setTextColor(100, 116, 139)
+          pdf.text(img.label, xPos + imgWidth / 2, currentYPos + 54, { align: "center" })
+        }
+        yPos += 50 * 2 + 20
       }
 
       // Check if we need a new page for details

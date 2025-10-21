@@ -23,25 +23,16 @@ import {
   Layers,
   Ruler,
   Hammer,
-  Download,
 } from "lucide-react"
 import Image from "next/image"
 import { useState, useEffect } from "react"
-import { generatePortfolioPDF } from "@/lib/generate-pdf"
 
 export default function Portfolio() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [activeSection, setActiveSection] = useState("hero")
   const [expandedProject, setExpandedProject] = useState<number | null>(null)
   const [showPhotoModal, setShowPhotoModal] = useState(false)
-  const [isGeneratingPDF, setIsGeneratingPDF] = useState(false)
   const [showAllImages, setShowAllImages] = useState(false)
-
-  const handleDownloadPDF = async () => {
-    setIsGeneratingPDF(true)
-    await generatePortfolioPDF()
-    setIsGeneratingPDF(false)
-  }
 
   const projects = [
     {
@@ -91,8 +82,6 @@ export default function Portfolio() {
       ],
       note: "Initial concept design, CAD chassis development, Gazebo simulation model, and physical prototype shown. Full production specifications confidential.",
       category: "Agricultural Robotics",
-      // Remove: videoIndices: [3],
-      // Remove: videoPath: "https://hebbkx1anhila5yf.public.blob.vercel-storage.com/WhatsApp%20Video%202025-08-13%20at%2014.04.45_9a0a76ea-Q2YQ0QcAshsKcIC7jShPAgwOIwWycp.mp4",
       linkedInUrl:
         "https://www.linkedin.com/posts/activity-7246536439620911106-43uw?utm_source=share&utm_medium=member_desktop&rcm=ACoAADOywhMBPl2f5mHkmFo9_IWcN8nLx_089BA",
     },
@@ -223,7 +212,6 @@ export default function Portfolio() {
         "/images/oil-spill-chassis-cad.png",
         "/images/oil-spill-separation-assembly.png",
         "/images/oil-spill-exploded-view.png",
-        // Removed video entries
       ],
       imageLabels: [
         "Internal Mechanism - Disk Assembly",
@@ -231,11 +219,9 @@ export default function Portfolio() {
         "Chassis CAD Model",
         "Oil Separation Assembly with Rotating Disks",
         "Exploded View - All Components",
-        // Removed video labels
       ],
       note: "MSc Group Project 2025 - Academic research project",
       category: "Environmental",
-      // Removed: videoIndices: [5, 6],
       linkedInUrl:
         "https://www.linkedin.com/posts/activity-7380661245814820864-GguU?utm_source=share&utm_medium=member_desktop&rcm=ACoAADOywhMBPl2f5mHkmFo9_IWcN8nLx_089BA",
     },
@@ -450,17 +436,6 @@ export default function Portfolio() {
               <Button
                 variant="outline"
                 size="sm"
-                onClick={handleDownloadPDF}
-                disabled={isGeneratingPDF}
-                className="border-purple-300 text-purple-700 hover:bg-purple-50 hover:border-purple-400 bg-transparent text-xs"
-              >
-                <Download className="w-3 h-3 xl:w-4 xl:h-4 mr-1 xl:mr-2" />
-                <span className="hidden xl:inline">{isGeneratingPDF ? "Generating..." : "Download PDF"}</span>
-                <span className="xl:hidden">PDF</span>
-              </Button>
-              <Button
-                variant="outline"
-                size="sm"
                 onClick={() => scrollToSection("#contact")}
                 className="border-orange-300 text-orange-700 hover:bg-orange-50 hover:border-orange-400 text-xs"
               >
@@ -503,16 +478,6 @@ export default function Portfolio() {
                   </button>
                 ))}
                 <div className="flex flex-col space-y-2 px-3 pt-2 border-t border-orange-200/50">
-                  <Button
-                    variant="outline"
-                    size="sm"
-                    onClick={handleDownloadPDF}
-                    disabled={isGeneratingPDF}
-                    className="border-purple-300 text-purple-700 hover:bg-purple-50 w-full bg-transparent justify-start"
-                  >
-                    <Download className="w-4 h-4 mr-2" />
-                    {isGeneratingPDF ? "Generating..." : "Download PDF"}
-                  </Button>
                   <Button
                     variant="outline"
                     size="sm"
@@ -576,19 +541,6 @@ export default function Portfolio() {
                 Proven track record in delivering cost-effective engineering solutions that meet stringent performance
                 requirements.
               </p>
-
-              {/* Download PDF Button in Hero */}
-              <div className="flex justify-center mb-8 sm:mb-12 px-4">
-                <Button
-                  size="lg"
-                  onClick={handleDownloadPDF}
-                  disabled={isGeneratingPDF}
-                  className="bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 shadow-lg hover:shadow-xl transition-all duration-300 px-6 sm:px-8 py-3 sm:py-4 text-base sm:text-lg w-full sm:w-auto"
-                >
-                  <Download className="w-5 h-5 sm:w-6 sm:h-6 mr-2 sm:mr-3" />
-                  {isGeneratingPDF ? "Generating PDF..." : "Download Portfolio as PDF"}
-                </Button>
-              </div>
             </div>
             <div className="flex flex-col sm:flex-row items-center justify-center space-y-3 sm:space-y-0 sm:space-x-6 lg:space-x-8 text-slate-600 px-4">
               <div className="flex items-center bg-white/80 px-4 sm:px-6 py-2 sm:py-3 rounded-full shadow-sm border border-orange-100 w-full sm:w-auto justify-center">
@@ -674,32 +626,14 @@ export default function Portfolio() {
                             {images.map((imgSrc, idx) => (
                               <div key={idx} className="relative group">
                                 <div className="relative h-64 sm:h-80 bg-gradient-to-br from-orange-500/5 to-blue-500/5 rounded-lg overflow-hidden">
-                                  {/* Check if this is a video */}
-                                  {isVideo(imgSrc) ? (
-                                    <video
-                                      key={`video-expanded-${project.id}-${idx}`}
-                                      controls
-                                      playsInline
-                                      preload="auto"
-                                      className="w-full h-full object-contain rounded-lg"
-                                      onError={(e) => {
-                                        console.error("Video error:", e)
-                                        console.error("Video source:", imgSrc)
-                                      }}
-                                    >
-                                      <source src={imgSrc} type="video/mp4" />
-                                      <p className="text-slate-600">Your browser does not support the video tag.</p>
-                                    </video>
-                                  ) : (
-                                    <Image
-                                      key={`image-${project.id}-${idx}`}
-                                      src={imgSrc || "/placeholder.svg"}
-                                      alt={`${project.title} - ${project.imageLabels?.[idx] || `View ${idx + 1}`}`}
-                                      fill
-                                      className="object-contain p-4"
-                                      style={{ objectFit: "contain" }}
-                                    />
-                                  )}
+                                  <Image
+                                    key={`image-${project.id}-${idx}`}
+                                    src={imgSrc || "/placeholder.svg"}
+                                    alt={`${project.title} - ${project.imageLabels?.[idx] || `View ${idx + 1}`}`}
+                                    fill
+                                    className="object-contain p-4"
+                                    style={{ objectFit: "contain" }}
+                                  />
                                 </div>
                                 {project.imageLabels && project.imageLabels[idx] && (
                                   <div className="mt-2 text-center">
@@ -716,35 +650,14 @@ export default function Portfolio() {
                             <div className="absolute inset-0 bg-gradient-to-br from-orange-500/5 to-blue-500/5 z-10"></div>
 
                             <div className="relative h-full">
-                              {/* Check if current image is a video */}
-                              {isVideo(images[currentIndex]) ? (
-                                <div className="absolute inset-0 p-4 sm:p-6 flex items-center justify-center bg-black/5">
-                                  <video
-                                    key={`video-${project.id}-${currentIndex}`}
-                                    controls
-                                    playsInline
-                                    preload="auto"
-                                    className="w-full h-full rounded-lg"
-                                    style={{ maxHeight: "100%", objectFit: "contain" }}
-                                    onError={(e) => {
-                                      console.error("Video error:", e)
-                                      console.error("Video source:", images[currentIndex])
-                                    }}
-                                  >
-                                    <source src={images[currentIndex]} type="video/mp4" />
-                                    <p className="text-white">Your browser does not support the video tag.</p>
-                                  </video>
-                                </div>
-                              ) : (
-                                <Image
-                                  key={`image-${project.id}-${currentIndex}`}
-                                  src={images[currentIndex] || "/placeholder.svg"}
-                                  alt={`${project.title} - ${project.imageLabels?.[currentIndex] || `View ${currentIndex + 1}`}`}
-                                  fill
-                                  className="object-contain p-4 sm:p-6 transition-all duration-300"
-                                  style={{ objectFit: "contain" }}
-                                />
-                              )}
+                              <Image
+                                key={`image-${project.id}-${currentIndex}`}
+                                src={images[currentIndex] || "/placeholder.svg"}
+                                alt={`${project.title} - ${project.imageLabels?.[currentIndex] || `View ${currentIndex + 1}`}`}
+                                fill
+                                className="object-contain p-4 sm:p-6 transition-all duration-300"
+                                style={{ objectFit: "contain" }}
+                              />
 
                               {/* Navigation arrows for multiple images */}
                               {images.length > 1 && (
@@ -1055,7 +968,7 @@ export default function Portfolio() {
                 together to create engineering excellence.
               </p>
 
-              <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center items-stretch sm:items-center mb-8">
+              <div className="flex flex-col sm:flex-row gap-4 sm:gap-6 justify-center items-stretch sm:items-center">
                 <Button
                   size="lg"
                   className="bg-gradient-to-r from-orange-600 to-blue-600 hover:from-orange-700 hover:to-blue-700 shadow-lg hover:shadow-xl transition-all duration-300 px-6 sm:px-8 py-3 sm:py-4 text-base sm:text-lg w-full sm:w-auto"
@@ -1070,21 +983,6 @@ export default function Portfolio() {
                 >
                   <MapPin className="w-5 h-5 sm:w-6 sm:h-6 mr-2 sm:mr-3" />
                   Manchester, UK
-                </Button>
-              </div>
-
-              {/* Additional PDF Download Button */}
-              <div className="pt-6 sm:pt-8 border-t border-slate-200">
-                <p className="text-sm sm:text-base text-slate-600 mb-3 sm:mb-4 px-4">Want to save this portfolio?</p>
-                <Button
-                  size="lg"
-                  onClick={handleDownloadPDF}
-                  disabled={isGeneratingPDF}
-                  variant="outline"
-                  className="border-purple-300 text-purple-700 hover:bg-purple-50 hover:border-purple-400 px-6 sm:px-8 py-3 sm:py-4 bg-transparent w-full sm:w-auto"
-                >
-                  <Download className="w-5 h-5 sm:w-6 sm:h-6 mr-2 sm:mr-3" />
-                  {isGeneratingPDF ? "Generating PDF..." : "Download Complete Portfolio as PDF"}
                 </Button>
               </div>
             </div>

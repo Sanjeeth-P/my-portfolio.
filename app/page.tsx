@@ -153,9 +153,9 @@ export default function Portfolio() {
         "Provided serviceable design for maintenance and troubleshooting",
         "Successfully integrated electronics with proper cable management and strain relief",
       ],
-      image: "/images/data-logger-external.png",
-      additionalImages: [],
-      imageLabels: ["Gym Entry Device Enclosure"],
+      image: "/images/gym-device-front.png",
+      additionalImages: ["/images/gym-device-side.png"],
+      imageLabels: ["Front View - Mounting Points", "Side View - Handle Detail"],
       note: "Commercial deployment - detailed system specifications confidential",
       category: "Industrial Design",
     },
@@ -181,9 +181,13 @@ export default function Portfolio() {
         "Created mounting system deployed across different vehicle types in client fleet",
         "Delivered cost-effective solution meeting commercial deployment requirements",
       ],
-      image: "/images/laptop-light-main.png",
-      additionalImages: [],
-      imageLabels: ["Logistics Tracking Module Concept (Representative Image Only)"],
+      image: "/images/logistics-exterior.png",
+      additionalImages: ["/images/logistics-top-view.png", "/images/logistics-interior.png"],
+      imageLabels: [
+        "Exterior View - Ruggedized Housing",
+        "Top View - Internal Layout",
+        "Interior View - Mounting Features",
+      ],
       note: "Client confidentiality prevents sharing of actual product images and detailed specifications.",
       category: "IoT Device",
     },
@@ -659,6 +663,16 @@ export default function Portfolio() {
               <p className="text-base sm:text-lg lg:text-xl text-slate-600 max-w-3xl mx-auto px-4">
                 A showcase of mechanical design innovation across diverse engineering challenges
               </p>
+              <div className="mt-6 sm:mt-8 px-4">
+                <div className="max-w-4xl mx-auto bg-slate-50 border border-slate-200 rounded-lg p-4 sm:p-6">
+                  <p className="text-sm sm:text-base text-slate-600 text-center leading-relaxed">
+                    <span className="font-semibold text-slate-700">Note:</span> The images shown are initial concept
+                    sketches or samples of work I'm permitted to share publicly. Due to intellectual property agreements
+                    with my previous employers, detailed design files and comprehensive product images cannot be
+                    displayed.
+                  </p>
+                </div>
+              </div>
             </div>
 
             <div className="grid gap-8 sm:gap-10 lg:gap-12">
@@ -925,7 +939,7 @@ export default function Portfolio() {
             <div className="text-center mt-8 sm:mt-10 lg:mt-12">
               <Button
                 onClick={() => setShowAllImages(!showAllImages)}
-                className="bg-gradient-to-r from-orange-600 to-blue-600 hover:from-orange-700 hover:to-blue-700 text-white shadow-lg hover:shadow-xl transition-all duration-300 w-full sm:w-auto"
+                className="bg-gradient-to-r from-orange-600 to-blue-600 hover:from-orange-700 hover:to-blue-700 shadow-lg hover:shadow-xl transition-all duration-300 w-full sm:w-auto"
               >
                 {showAllImages ? "Show Single Images" : "Show All Images"}
               </Button>
@@ -980,7 +994,7 @@ export default function Portfolio() {
                           ? "from-red-500/15 to-pink-500/15 border-red-500/30"
                           : index % 4 === 2
                             ? "from-pink-500/15 to-purple-500/15 border-pink-500/30"
-                            : "from-purple-500/15 to-blue-500/15 border-blue-500/15"
+                            : "from-purple-500/15 to-blue-500/15"
                     } p-4 sm:p-5 lg:p-6 rounded-xl border backdrop-blur-sm hover:shadow-lg hover:scale-105 transition-all duration-300 flex items-center space-x-2 sm:space-x-3`}
                   >
                     {logo ? (

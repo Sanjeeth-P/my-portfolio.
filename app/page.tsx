@@ -38,9 +38,9 @@ export default function Portfolio() {
     {
       id: 1,
       title: "ASHWA – AUTONOMOUS AGRICULTURAL ROBOT",
-      role: "Mechanical & Mechatronics Lead",
+      role: "Mechanical Design Engineer (Concept to Full-Scale Prototype)",
       shortDescription:
-        "4-wheel drive agricultural robot with custom chassis design, waterproof IP64/IP68 enclosures, and autonomous navigation capabilities.",
+        "Precision weed & pest control robot with retrofittable modular platform, custom wheel hub design, and SLAM integration.",
       tools: [
         "SolidWorks",
         "Fusion 360",
@@ -51,22 +51,25 @@ export default function Portfolio() {
         "Gazebo",
         "URDF",
         "Structural Analysis",
+        "BLDC Motors",
+        "Hall-effect Sensors",
       ],
       description:
-        "Designed and fabricated complete mechanical system for precision pesticide and weed control robot. Developed custom tubular chassis frame, waterproof enclosures rated IP64/IP68, and integrated mechatronic systems for autonomous field operations.",
+        "Developed autonomous agricultural robot for precision-based weed and pest elimination to minimize chemical usage. Responsible for initial concept design and mechanical architecture, creating a retrofittable and modular platform adaptable to different crop row spacings and plant heights. Designed custom wheel hub integrating BLDC motor with tractor tyre for high load-bearing capacity and torque transmission.",
       challenges: [
-        "Designing lightweight yet robust tubular chassis for agricultural terrain",
-        "Creating waterproof, dust-proof enclosures for complex electronics in harsh field conditions",
-        "Ensuring reliable sensor alignment and vibration resistance during operation",
-        "Integrating actuator interfaces, motor mounts, and systematic wire routing",
-        "Developing accurate URDF models for ROS/Gazebo simulation and path planning",
+        "Designing adaptable platform for different crop types and row spacings without fixed geometry constraints",
+        "Synchronizing robot velocity (2 m/s) with software latency and actuation response times",
+        "Creating custom wheel hub to mate BLDC motor with agricultural tractor tyre for torque transmission",
+        "Integrating Hall-effect sensors for precise wheel rotation tracking and odometry",
+        "Addressing fit, alignment, and load-path challenges between off-the-shelf agricultural components and custom hardware",
+        "Ensuring robust outdoor operation on uneven terrain with variable loads",
       ],
       impact: [
-        "Reduced prototyping costs by 13.5% through optimized design iterations",
-        "Achieved IP64/IP68 waterproof rating for reliable field deployment",
-        "Developed modular chassis design enabling rapid component swapping",
-        "Created comprehensive simulation environment for autonomous navigation testing",
-        "Delivered functional prototype meeting all mechanical performance specifications",
+        "Delivered four prototype iterations: concept scale model, drive & sensor evaluation, autonomy test, and full-scale autonomous prototype",
+        "Successfully integrated SLAM navigation stack with validated mechanical robustness",
+        "Demonstrated feasibility of precision-based agricultural intervention with reduced chemical usage",
+        "Created scalable mechanical architecture supporting future crop-specific tooling",
+        "Achieved successful autonomous operation with integrated sensing and control systems",
       ],
       image: "/images/ashwa-cad-chassis.png",
       additionalImages: [
@@ -87,33 +90,106 @@ export default function Portfolio() {
     },
     {
       id: 2,
-      title: "DATA LOGGER CASINGS FOR INDUSTRIAL TRANSPORT",
-      role: "Mechanical Designer",
+      title: "AUTONOMOUS OIL SPILL COLLECTION ROBOT",
+      role: "Mechanical Design, CAD, Assembly & Integration (Group Design Project)",
       shortDescription:
-        "Rugged enclosures for embedded electronics in real-time cargo tracking with modular PCB integration.",
-      tools: ["Fusion 360", "Python", "Additive Manufacturing", "DFM"],
+        "Low-cost deployable water surface robot with stable flotation, serviceable design, and efficient oil collection within 0.8m³ envelope.",
+      tools: ["SolidWorks", "FEA", "CFD", "CMM", "GD&T", "ISO 2768", "DFM/DFA"],
       description:
-        "Designed rugged enclosures for embedded electronics in real-time cargo tracking systems. Created both external protective housing and internal mounting structures for reliable PCB integration.",
+        "Designed and prototyped low-cost oil spill collection robot for water surface deployment within strict physical (0.8m x 0.8m x 0.8m) and financial (£800) constraints. Developed overall CAD architecture with careful mechanical layout to maintain centre of mass and centre of buoyancy alignment. Performed hands-on assembly, fit checks, and workshop integration with comprehensive design-for-assembly considerations.",
       challenges: [
-        "Accommodating compact PCBs in vibration-prone environments",
-        "Designing repeatable board mount and cable routing",
-        "Ensuring IP-rated sealing and secure fastening",
-        "Designing internal mounting posts and cable routing for secure PCB placement",
+        "Packaging propulsion system, skimming mechanism, electronics, and oil storage within fixed 0.8m cubic envelope",
+        "Maintaining stable flotation and controlled trim under varying oil collection loads",
+        "Ensuring resistance to water ingress and environmental exposure for marine operation",
+        "Addressing tolerance stack-up, sealing strategies, and service access through iterative prototyping",
+        "Coordinating with workshop technicians during fabrication and final build stages",
+        "Delivering functional system within £800 total project budget constraint",
       ],
       impact: [
-        "Delivered multiple enclosure iterations for varying hardware sizes",
-        "Optimized CAD models for additive and injection molding",
-        "Enabled successful field testing with reliable performance",
-        "Developed modular internal layout for various PCB configurations",
+        "Achieved ~80% oil recovery rate in functional testing",
+        "Delivered complete prototype within £800 budget (£300 under budget)",
+        "Validated design through buoyancy testing, stability analysis, and functional skimmer trials",
+        "Successfully integrated FEA and CFD structural/hydrodynamic analysis at system level",
+        "Provided valuable insights into marine-oriented mechanical design and manufacturability",
       ],
-      image: "/images/data-logger-external-new.png",
-      additionalImages: ["/images/data-logger-internal.png"],
-      imageLabels: ["External Protective Enclosure", "Internal Structure"],
-      note: "External housing and internal mounting structure shown - specific electronics integration confidential",
-      category: "Industrial Design",
+      image: "/images/oil-spill-internal-mechanism.png",
+      additionalImages: [
+        "/images/oil-spill-3d-view.png",
+        "/images/oil-spill-chassis-cad.png",
+        "/images/oil-spill-separation-assembly.png",
+        "/images/oil-spill-exploded-view.png",
+      ],
+      imageLabels: [
+        "Internal Mechanism - Disk Assembly",
+        "3D View of Complete System",
+        "Chassis CAD Model",
+        "Oil Separation Assembly with Rotating Disks",
+        "Exploded View - All Components",
+      ],
+      note: "MSc Group Project 2025 - Academic research project. Design decisions documented in formal group design report.",
+      category: "Environmental",
+      linkedInUrl:
+        "https://www.linkedin.com/posts/activity-7380661245814820864-GguU?utm_source=share&utm_medium=member_desktop&rcm=ACoAADOywhMBPl2f5mHkmFo9_IWcN8nLx_089BA",
     },
     {
       id: 3,
+      title: "SMART GYM ENTRY & MONITORING DEVICE",
+      role: "Mechanical Enclosure Design & Integration",
+      shortDescription:
+        "Compact enclosure housing Arduino Uno, display unit, and wiring interfaces for gym access control system.",
+      tools: ["Fusion 360", "3D Printing", "DFM/DFA", "Electronics Integration"],
+      description:
+        "Designed compact mechanical enclosure to house Arduino Uno, integrated display unit, and wiring interfaces for gym access and monitoring system. Created casing with dedicated internal mounting features for secure PCB and screen placement while ensuring clear routing for power and door-control wiring.",
+      challenges: [
+        "Achieving compact form factor while accommodating all electronic components",
+        "Designing clear routing paths for power and door-control wiring without interference",
+        "Integrating display without compromising accessibility or visual clarity",
+        "Ensuring proper strain relief for external connections",
+        "Considering serviceability and ease of installation in commercial gym environment",
+      ],
+      impact: [
+        "Delivered functional enclosure with organized internal component mounting",
+        "Enabled reliable gym access control system deployment",
+        "Provided serviceable design for maintenance and troubleshooting",
+        "Successfully integrated electronics with proper cable management and strain relief",
+      ],
+      image: "/images/data-logger-external.png",
+      additionalImages: [],
+      imageLabels: ["Gym Entry Device Enclosure"],
+      note: "Commercial deployment - detailed system specifications confidential",
+      category: "Industrial Design",
+    },
+    {
+      id: 4,
+      title: "LOGISTICS TRACKING MODULE",
+      role: "Product Development & Mechanical Design (Part-Time Freelance)",
+      shortDescription:
+        "Ruggedized GPS tracking device with IP67 sealing, thermal management, and modular mounting for commercial logistics fleets.",
+      tools: ["SolidWorks", "3D Printing", "IP Rating Design", "Thermal Simulation"],
+      description:
+        "Designed robust enclosure for GPS-based tracking device deployed across multiple commercial vehicle fleets. Developed sealing strategy achieving IP67 rating to protect sensitive GPS and cellular communication electronics from dust and water ingress. Created thermal management solution to prevent overheating in enclosed vehicle environments, and designed versatile mounting system compatible with various vehicle types.",
+      challenges: [
+        "Achieving IP67 dust and water protection for outdoor vehicle deployment",
+        "Managing internal heat buildup from GPS and cellular modules in sealed enclosure",
+        "Designing universal mounting system for diverse vehicle types and mounting locations",
+        "Maintaining compact form factor while accommodating necessary electronics and antenna",
+        "Balancing cost constraints with durability requirements for commercial deployment",
+      ],
+      impact: [
+        "Achieved IP67 rating verified through standardized testing protocols",
+        "Successfully managed thermal performance preventing device overheating in field conditions",
+        "Created mounting system deployed across different vehicle types in client fleet",
+        "Delivered cost-effective solution meeting commercial deployment requirements",
+      ],
+      image: "/images/laptop-light-main.png",
+      additionalImages: [],
+      imageLabels: ["Logistics Tracking Module Concept (Representative Image Only)"],
+      note: "Client confidentiality prevents sharing of actual product images and detailed specifications.",
+      category: "IoT Device",
+    },
+    // The Wearable Medical Device Housing project (id: 5) has been removed.
+    {
+      id: 6,
       title: "AUTONOMOUS DELIVERY ROBOT",
       role: "Mechanical Subsystem Designer",
       shortDescription:
@@ -140,7 +216,7 @@ export default function Portfolio() {
       category: "Robotics",
     },
     {
-      id: 4,
+      id: 7,
       title: "LAPTOP LIGHT ATTACHMENT",
       role: "Product Concept Designer",
       shortDescription:
@@ -164,7 +240,7 @@ export default function Portfolio() {
       category: "Product Design",
     },
     {
-      id: 5,
+      id: 8,
       title: "PAINT/PLASTER ROBOT",
       role: "Design Engineer",
       shortDescription:
@@ -188,45 +264,7 @@ export default function Portfolio() {
       category: "Robotics",
     },
     {
-      id: 6,
-      title: "OIL SPILL RECOVERY ROBOT",
-      role: "Mechanical Integration Lead",
-      shortDescription:
-        "Marine oil spill collection robot with custom skimmers, achieving 80% recovery rate within £500 budget.",
-      tools: ["SolidWorks", "CMM", "GD&T", "ISO 2768"],
-      description:
-        "Marine oil spill collection robot with custom skimmers, delivered within £500 budget achieving 80% recovery rate.",
-      challenges: [
-        "Precise skimmer arms and collection plates design",
-        "Balancing structural rigidity and weight for floating structure",
-        "Efficient flow channelling without pumps",
-      ],
-      impact: [
-        "Achieved ~80% oil recovery in test conditions",
-        "Delivered within £500 budget (£300 under budget)",
-        "Met all dimensional and performance targets",
-      ],
-      image: "/images/oil-spill-internal-mechanism.png",
-      additionalImages: [
-        "/images/oil-spill-3d-view.png",
-        "/images/oil-spill-chassis-cad.png",
-        "/images/oil-spill-separation-assembly.png",
-        "/images/oil-spill-exploded-view.png",
-      ],
-      imageLabels: [
-        "Internal Mechanism - Disk Assembly",
-        "3D View of Complete System",
-        "Chassis CAD Model",
-        "Oil Separation Assembly with Rotating Disks",
-        "Exploded View - All Components",
-      ],
-      note: "MSc Group Project 2025 - Academic research project",
-      category: "Environmental",
-      linkedInUrl:
-        "https://www.linkedin.com/posts/activity-7380661245814820864-GguU?utm_source=share&utm_medium=member_desktop&rcm=ACoAADOywhMBPl2f5mHkmFo9_IWcN8nLx_089BA",
-    },
-    {
-      id: 7,
+      id: 9,
       title: "FORMULA 1 CAR CONCEPT",
       role: "Personal Project | CAD Designer",
       shortDescription:
@@ -282,6 +320,15 @@ export default function Portfolio() {
     "Structural Analysis",
     "Vibration Analysis",
     "Waterproof Design",
+    "FEA",
+    "CFD",
+    "Electronics Integration",
+    "Ergonomic Analysis",
+    "User Testing",
+    "BLDC Motors",
+    "Hall-effect Sensors",
+    "IP Rating Design", // Added from updates
+    "Thermal Simulation", // Added from updates
   ]
 
   const skills = [...skillsWithLogos, ...otherSkills]
@@ -382,6 +429,15 @@ export default function Portfolio() {
       "Waterproof Design": Settings,
       "Load Estimation": Calculator,
       "Material Study": BarChart3,
+      FEA: BarChart3,
+      CFD: BarChart3,
+      "Electronics Integration": Settings,
+      "Ergonomic Analysis": Ruler,
+      "User Testing": Settings,
+      "BLDC Motors": Cpu,
+      "Hall-effect Sensors": Cpu,
+      "IP Rating Design": Settings, // Added from updates
+      "Thermal Simulation": BarChart3, // Added from updates
     }
 
     return { logo: logoMap[tool], icon: iconMap[tool] || Wrench }
@@ -565,7 +621,7 @@ export default function Portfolio() {
                 <div className="text-xs text-slate-400">Delivered</div>
               </div>
               <div className="text-white">
-                <div className="text-2xl sm:text-3xl font-bold text-blue-400 mb-1 sm:mb-2">IP68</div>
+                <div className="text-2xl sm:text-3xl font-bold text-blue-400 mb-1 sm:mb-2">IP67</div>
                 <div className="text-xs sm:text-sm uppercase tracking-wide text-slate-300">Waterproof Rating</div>
                 <div className="text-xs text-slate-400">Achieved</div>
               </div>
@@ -924,7 +980,7 @@ export default function Portfolio() {
                           ? "from-red-500/15 to-pink-500/15 border-red-500/30"
                           : index % 4 === 2
                             ? "from-pink-500/15 to-purple-500/15 border-pink-500/30"
-                            : "from-purple-500/15 to-blue-500/15 border-blue-500/30"
+                            : "from-purple-500/15 to-blue-500/15 border-blue-500/15"
                     } p-4 sm:p-5 lg:p-6 rounded-xl border backdrop-blur-sm hover:shadow-lg hover:scale-105 transition-all duration-300 flex items-center space-x-2 sm:space-x-3`}
                   >
                     {logo ? (
